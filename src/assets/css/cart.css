@@ -6,7 +6,7 @@
 }
 
 .cart-title {
-  font-family: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 2.35rem;
   line-height: 1.25;
@@ -36,7 +36,7 @@
   display: block;
   color: #333831;
   text-decoration: none;
-  font-family: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 1.15rem;
   line-height: 1.35;
@@ -47,7 +47,7 @@
 }
 
 .cart-line-price {
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   color: #4a4f47;
   margin-top: 4px;
 }
@@ -58,7 +58,7 @@
   background: none;
   border: 0;
   font: inherit;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   letter-spacing: 0.14em;
   color: #86987f;
   text-decoration: underline;
@@ -116,7 +116,7 @@
 }
 
 .cart-subtotal-label {
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   color: #4a4f47;
 }
 
@@ -126,13 +126,13 @@
 }
 
 .cart-note {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: #86987f;
   margin: 8px 0 28px;
 }
 
 .cart-empty p {
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: #4a4f47;
   margin-bottom: 10px;
 }

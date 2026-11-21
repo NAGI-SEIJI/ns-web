@@ -147,7 +147,7 @@
 }
 
 .eyebrow {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: #86987f;
@@ -155,7 +155,7 @@
 }
 
 .product-title {
-  font-family: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 2.35rem;
   line-height: 1.25;
@@ -177,7 +177,7 @@
 }
 
 .tax-note {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: #86987f;
   margin-top: 4px;
   margin-bottom: 34px;
@@ -189,7 +189,7 @@
   padding: 26px 0;
   border-top: 1px solid #e0ddcf;
   border-bottom: 1px solid #e0ddcf;
-  font-size: 0.9rem;
+  font-size: 0.96rem;
 }
 
 .meta p + p {
@@ -200,7 +200,7 @@
   display: inline-block;
   width: 90px;
   color: #86987f;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -216,7 +216,7 @@
 
 /* ---------- Description ---------- */
 .description p {
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: #4a4f47;
   margin-bottom: 18px;
   white-space: pre-line; /* keep line breaks typed in the sheet */
@@ -230,7 +230,7 @@
 }
 
 .contact-line {
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   color: #4a4f47;
   margin-bottom: 10px;
 }
@@ -292,7 +292,7 @@
 }
 
 .related-title {
-  font-family: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 1.8rem;
   line-height: 1.25;
@@ -308,7 +308,7 @@
 }
 
 .not-found p {
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: #4a4f47;
   margin-bottom: 10px;
 }

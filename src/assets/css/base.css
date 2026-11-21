@@ -9,6 +9,17 @@ html {
   font-size: 16px;
 }
 
+/* Headings and other serif text. Japanese text uses Shippori Mincho for
+   everything, including Latin letters and digits mixed into it, so they
+   match the size of the kana; English uses Cormorant Garamond. */
+:root {
+  --font-serif: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
+}
+
+:lang(ja) {
+  --font-serif: "Shippori Mincho", "Cormorant Garamond", Georgia, serif;
+}
+
 /* The hidden attribute always wins, even over display rules below. */
 [hidden] {
   display: none !important;
@@ -38,7 +49,8 @@ html.lang-en .i18n[lang="ja"] {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
+  font-weight: 500;
   letter-spacing: 0.16em;
   color: #86987f;
 }
@@ -64,7 +76,8 @@ html.lang-en .i18n[lang="ja"] {
 body {
   /* Jost has no Japanese characters; those fall through to Zen Kaku Gothic New. */
   font-family: "Jost", "Zen Kaku Gothic New", "Helvetica Neue", Arial, sans-serif;
-  font-weight: 300;
+  font-weight: 400;
+  font-variant-numeric: lining-nums; /* full-height digits in every font */
   background: #f2f0e7;
   color: #333831;
   line-height: 1.7;
@@ -76,7 +89,7 @@ body {
   background: #333831;
   color: #f2f0e7;
   text-align: center;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   letter-spacing: 0.12em;
   padding: 10px 48px;
   position: relative;
@@ -203,7 +216,7 @@ body {
 
 .logo-ja {
   font-family: "Shippori Mincho", serif;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 1.9rem;
   line-height: 1.2;
   letter-spacing: 0.3em;
@@ -211,9 +224,9 @@ body {
 }
 
 .logo-en {
-  font-family: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
-  font-weight: 500;
-  font-size: 0.72rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: 0.8rem;
   letter-spacing: 0.42em;
   padding-left: 0.42em;
   margin-top: 6px;
@@ -239,8 +252,8 @@ body {
 .site-nav a {
   color: #333831;
   text-decoration: none;
-  font-size: 0.8rem;
-  font-weight: 400;
+  font-size: 0.9rem;
+  font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
@@ -266,7 +279,7 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px 28px;
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   letter-spacing: 0.1em;
   color: #4a4f47;
 }
@@ -289,7 +302,7 @@ body {
 .footer-links a {
   color: #333831;
   text-decoration: none;
-  font-size: 0.75rem;
+  font-size: 0.84rem;
   letter-spacing: 0.14em;
 }
 
@@ -298,7 +311,7 @@ body {
 }
 
 .site-footer p {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   letter-spacing: 0.14em;
   color: #86987f;
 }
@@ -381,7 +394,7 @@ body {
   .site-nav a {
     padding: 18px 0;
     border-bottom: 1px solid #e0ddcf;
-    font-size: 0.95rem;
+    font-size: 1.05rem;
   }
 
   .menu-lang {
@@ -390,7 +403,7 @@ body {
   }
 
   .menu-lang .lang-toggle {
-    font-size: 0.85rem;
+    font-size: 0.92rem;
     gap: 10px;
   }
 }

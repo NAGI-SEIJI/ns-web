@@ -41,8 +41,8 @@
   border: 1px solid #333831;
   padding: 17px 0;
   font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 400;
+  font-size: 0.88rem;
+  font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   cursor: pointer;
@@ -56,7 +56,7 @@
 
 .contact-link {
   color: #333831;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -92,7 +92,7 @@
 }
 
 .card-label {
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: #86987f;
@@ -102,7 +102,7 @@
 /* Long names stop after two lines with "…"; the full name is on the
    product page and in the card's hover text. */
 .card-name {
-  font-family: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 1.2rem;
   line-height: 1.35;
@@ -114,7 +114,7 @@
 }
 
 .card-price {
-  font-size: 0.88rem;
+  font-size: 0.94rem;
   letter-spacing: 0.06em;
   margin-top: 4px;
 }

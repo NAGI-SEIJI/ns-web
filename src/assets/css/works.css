@@ -24,7 +24,7 @@
   border-bottom: 1px solid #c9c6b6;
   background: transparent;
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   color: #333831;
   outline: none;
   transition: border-color 0.2s ease;
@@ -39,14 +39,14 @@
 }
 
 .works-title {
-  font-family: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 2.35rem;
   line-height: 1.25;
 }
 
 .works-empty p {
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: #4a4f47;
   margin-bottom: 10px;
 }

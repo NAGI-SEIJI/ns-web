@@ -6,7 +6,7 @@
 }
 
 .contact-title {
-  font-family: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
+  font-family: var(--font-serif);
   font-weight: 500;
   font-size: 2.35rem;
   line-height: 1.25;
@@ -14,7 +14,7 @@
 }
 
 .contact-intro {
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: #4a4f47;
   margin-bottom: 48px;
 }
@@ -33,14 +33,14 @@
 
 .contact-row dt {
   color: #86987f;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   padding-top: 3px;
 }
 
 .contact-row dd {
-  font-size: 0.92rem;
+  font-size: 1rem;
   white-space: pre-line;
 }
 

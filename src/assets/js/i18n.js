@@ -15,9 +15,9 @@ export const STRINGS = {
   // Header and footer
   "announcement": { ja: "お知らせ文（仮）", en: "Announcement text placeholder" },
   "nav.home": { ja: "ホーム", en: "Home" },
-  "nav.collection": { ja: "コレクション", en: "Collection" },
-  "nav.craft": { ja: "ものづくり", en: "Craft" },
-  "nav.journal": { ja: "読みもの", en: "Journal" },
+  "nav.works": { ja: "作品", en: "Works" },
+  "nav.about": { ja: "凪青磁について", en: "About" },
+  "nav.journal": { ja: "ジャーナル", en: "Journal" }, // articles and news together
   "nav.contact": { ja: "お問い合わせ", en: "Contact" },
   "footer.text": { ja: "© フッター文（仮）", en: "© Footer text placeholder" },
 

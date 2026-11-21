@@ -1,9 +1,18 @@
 <!DOCTYPE html>
-<html lang="ja" data-title-ja="{{ titleKey | t('ja') }}" data-title-en="{{ titleKey | t('en') }}">
+{#- Pages may give their own title in both languages (pageTitle);
+    otherwise it comes from titleKey in i18n.js. -#}
+{%- if pageTitle -%}
+  {%- set titleJa = pageTitle.ja | escape -%}
+  {%- set titleEn = (pageTitle.en or pageTitle.ja) | escape -%}
+{%- else -%}
+  {%- set titleJa = titleKey | t('ja') -%}
+  {%- set titleEn = titleKey | t('en') -%}
+{%- endif -%}
+<html lang="ja" data-title-ja="{{ titleJa }}" data-title-en="{{ titleEn }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ titleKey | t("ja") }}</title>
+  <title>{{ titleJa }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">

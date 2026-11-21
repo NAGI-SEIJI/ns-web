@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 titleKey: page.home
-styles: [home.css]
+styles: [home.css, journal.css]
 scripts: [pages/home.js]
 ---
 <main class="home">
@@ -25,6 +25,22 @@ scripts: [pages/home.js]
       <a class="contact-link" href="/works.html">{% t "works.allLink" %}</a>
     </header>
     <div class="card-grid" id="homeWorks"></div>
+  </section>
+
+  <!-- Latest journal entries -->
+  <section class="home-section">
+    <header class="home-section-header">
+      <div>
+        <p class="eyebrow">{% t "home.journalEyebrow" %}</p>
+        <h2 class="home-section-title">{% t "home.journalTitle" %}</h2>
+      </div>
+      <a class="contact-link" href="/journal.html">{% t "journal.allLink" %}</a>
+    </header>
+    <ul class="journal-list journal-list-compact">
+      {%- for entry in journal | head(3) %}
+        {% include "partials/journal-item.njk" %}
+      {%- endfor %}
+    </ul>
   </section>
 
   <!-- About teaser -->

@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+styles: [journal.css]
+pagination:
+  data: journal
+  size: 1
+  alias: entry
+permalink: "/journal/{{ entry.slug }}.html"
+eleventyComputed:
+  pageTitle:
+    ja: "{{ entry.title }}"
+    en: "{{ entry.titleEn }}"
+---
+{#- One journal entry page, generated for each file in content/journal/. -#}
+<main class="journal-entry">
+  <header class="journal-entry-header">
+    <p class="journal-meta">
+      <time datetime="{{ entry.date }}">{{ entry.dateLabel }}</time> ·
+      <a href="/journal.html?category={{ entry.category | urlencode }}">{{ entry.category | escape }}</a>
+    </p>
+    <h1 class="journal-entry-title"><span class="i18n" lang="ja">{{ entry.title | escape }}</span><span class="i18n" lang="en">{{ entry.titleEn | escape }}</span></h1>
+  </header>
+
+  <!-- @@PLACEHOLDER@@ entry photo, not chosen yet (outlined box) -->
+  <div class="frame is-placeholder journal-entry-photo"></div>
+
+  <div class="journal-entry-body">
+    <div class="i18n" lang="ja">{{ entry.html | safe }}</div>
+    <div class="i18n" lang="en">{{ entry.htmlEn | safe }}</div>
+  </div>
+
+  <a class="contact-link journal-entry-back" href="/journal.html">{% t "journal.allLink" %}</a>
+</main>

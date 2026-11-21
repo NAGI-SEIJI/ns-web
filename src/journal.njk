@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+titleKey: page.journal
+permalink: /journal.html
+styles: [journal.css]
+scripts: [pages/journal.js]
+---
+{#- Articles and news from content/journal/, newest first.
+    Category tabs filter the list (journal.html?category=<name>). -#}
+<main class="journal">
+  <header class="journal-header">
+    <p class="eyebrow">{% t "journal.eyebrow" %}</p>
+    <h1 class="journal-title">{% t "journal.title" %}</h1>
+  </header>
+
+  <nav class="journal-tabs" id="journalTabs">
+    <a href="/journal.html" data-category="">{% t "journal.all" %}</a>
+    {%- for category in journal | journalCategories %}
+    <a href="/journal.html?category={{ category | urlencode }}" data-category="{{ category | escape }}">{{ category | escape }}</a>
+    {%- endfor %}
+  </nav>
+
+  <ul class="journal-list" id="journalList">
+    {%- for entry in journal %}
+      {% include "partials/journal-item.njk" %}
+    {%- endfor %}
+  </ul>
+
+  <p class="journal-empty" id="journalEmpty" hidden>{% t "journal.empty" %}</p>
+</main>

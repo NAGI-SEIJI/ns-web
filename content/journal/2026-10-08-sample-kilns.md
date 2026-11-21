@@ -1,0 +1,11 @@
+---
+# @@PLACEHOLDER@@ sample article; replace with a real one
+title: "[サンプル記事] 青磁の産地をたずねて"
+titleEn: "[Sample article] Visiting the homes of celadon"
+date: 2026-10-08
+category: 産地と窯
+excerpt: "[一覧に表示される紹介文が入ります。]"
+excerptEn: "[A short introduction shown in the list goes here.]"
+---
+
+[本文は準備中です。実際の記事の原稿に差し替えてください。]

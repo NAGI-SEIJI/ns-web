@@ -13,6 +13,7 @@ export const STRINGS = {
   "page.product": { ja: "作品", en: "Product" },
   "page.cart": { ja: "カート", en: "Cart" },
   "page.contact": { ja: "お問い合わせ", en: "Contact" },
+  "page.journal": { ja: "ジャーナル", en: "Journal" },
 
   // Header and footer
   "announcement": { ja: "お知らせ文（仮）", en: "Announcement text placeholder" },
@@ -42,6 +43,15 @@ export const STRINGS = {
     en: "“Nagi” is the moment the wind dies down and the water falls still. We chose the name for that calm, and select each celadon piece with it in mind.",
   },
   "home.aboutLink": { ja: "> 凪青磁について", en: "> About Nagi Seiji" },
+  "home.journalEyebrow": { ja: "ジャーナル", en: "Journal" },
+  "home.journalTitle": { ja: "読みものとお知らせ", en: "Stories and news" },
+
+  // Journal
+  "journal.eyebrow": { ja: "ジャーナル", en: "Journal" },
+  "journal.title": { ja: "読みものとお知らせ", en: "Stories and news" },
+  "journal.all": { ja: "すべて", en: "All" },
+  "journal.allLink": { ja: "> ジャーナル一覧", en: "> All entries" },
+  "journal.empty": { ja: "該当する記事はありません。", en: "No entries found." },
 
   // Product page
   "product.taxIncluded": { ja: "税込", en: "Tax included." },

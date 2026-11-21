@@ -1,6 +1,7 @@
 import { processImages } from "./scripts/images.js";
 import { buildProducts, readSettings } from "./scripts/products.js";
 import { lookup } from "./src/assets/js/i18n.js";
+import { readJournal, journalCategories } from "./scripts/journal.js";
 
 const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -25,6 +26,11 @@ export default function (eleventyConfig) {
 
   // The settings sheet, for pages built from it (e.g. contact details).
   eleventyConfig.addGlobalData("settings", () => readSettings("content/settings.csv"));
+
+  // Journal entries (articles and news) from content/journal/, newest first.
+  eleventyConfig.addGlobalData("journal", () => readJournal("content/journal"));
+  eleventyConfig.addFilter("journalCategories", journalCategories);
+  eleventyConfig.addFilter("head", (list, n) => list.slice(0, n));
 
   // {% t "key" %}: the text in both languages; CSS shows the selected one.
   eleventyConfig.addShortcode("t", (key) => {

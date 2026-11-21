@@ -1,0 +1,14 @@
+{#- One entry in a journal list. Expects `entry`. -#}
+<li class="journal-item" data-category="{{ entry.category | escape }}">
+  <a class="journal-item-link" href="{{ entry.url }}">
+    <!-- @@PLACEHOLDER@@ entry photo, not chosen yet (outlined box) -->
+    <div class="frame is-placeholder journal-item-photo"></div>
+    <div class="journal-item-body">
+      <p class="journal-meta"><time datetime="{{ entry.date }}">{{ entry.dateLabel }}</time> · {{ entry.category | escape }}</p>
+      <h3 class="journal-item-title"><span class="i18n" lang="ja">{{ entry.title | escape }}</span><span class="i18n" lang="en">{{ entry.titleEn | escape }}</span></h3>
+      {%- if entry.excerpt %}
+      <p class="journal-item-excerpt"><span class="i18n" lang="ja">{{ entry.excerpt | escape }}</span><span class="i18n" lang="en">{{ entry.excerptEn | escape }}</span></p>
+      {%- endif %}
+    </div>
+  </a>
+</li>

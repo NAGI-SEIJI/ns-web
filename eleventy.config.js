@@ -1,3 +1,4 @@
+import { HtmlBasePlugin } from "@11ty/eleventy";
 import { processImages } from "./scripts/images.js";
 import { buildProducts, readSettings } from "./scripts/products.js";
 import { lookup } from "./src/assets/js/i18n.js";
@@ -7,6 +8,9 @@ import { readPage } from "./scripts/pages.js";
 const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export default function (eleventyConfig) {
+  // Adds the path prefix (see pathPrefix below) to every link in the HTML.
+  eleventyConfig.addPlugin(HtmlBasePlugin);
+
   // Process photos and the product sheet before every build.
   // Already-processed photos are skipped, so this is quick after the first run.
   eleventyConfig.on("eleventy.before", async () => {
@@ -54,6 +58,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ ".cache/img": "img", ".cache/data": "data" });
 
   return {
+    // The folder the site is served from. "/" normally; on GitHub Pages
+    // before the domain is connected, the deploy sets PATH_PREFIX to the
+    // repo folder (e.g. "/ns-web/") and Eleventy adds it to every link.
+    pathPrefix: process.env.PATH_PREFIX || "/",
     dir: {
       input: "src",
       includes: "_includes",

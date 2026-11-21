@@ -1,0 +1,70 @@
+# Builds the site and publishes it to GitHub Pages on every push to main.
+# Can also be run by hand from the repo's Actions tab.
+#
+# If the build fails (for example a broken row in the product sheet),
+# nothing is published and the live site stays as it was. The error
+# message is in the failed run's "Build" step.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push replaces a waiting one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Tells us the folder the site is served from: "/ns-web" while it lives
+      # at <user>.github.io/ns-web, or "" once a custom domain is connected.
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      # Processed photos are named by their contents, so earlier results can
+      # be reused safely. This keeps builds fast after the first one.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .cache/img
+            .cache/meta
+          key: images-${{ hashFiles('content/images/**', 'scripts/images.js') }}
+          restore-keys: images-
+
+      - name: Build
+        run: npx eleventy
+        env:
+          PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

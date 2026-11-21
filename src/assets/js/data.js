@@ -1,6 +1,8 @@
 // Product data: loads the product list built from content/products.csv.
 
-const PRODUCTS_URL = "/data/products.json";
+import { BASE } from "./config.js";
+
+const PRODUCTS_URL = `${BASE}data/products.json`;
 
 // The 区分 value that marks a row selling a whole collection as one item.
 export const TYPE_SET = "セット";
@@ -16,11 +18,11 @@ export function loadProducts() {
 }
 
 export function productUrl(product) {
-  return `/product.html?id=${encodeURIComponent(product.code)}`;
+  return `${BASE}product.html?id=${encodeURIComponent(product.code)}`;
 }
 
 export function collectionUrl(name) {
-  return `/works.html?collection=${encodeURIComponent(name)}`;
+  return `${BASE}works.html?collection=${encodeURIComponent(name)}`;
 }
 
 export function formatPrice(yen) {

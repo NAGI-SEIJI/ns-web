@@ -1,5 +1,8 @@
 import { processImages } from "./scripts/images.js";
 import { buildProducts } from "./scripts/products.js";
+import { lookup } from "./src/assets/js/i18n.js";
+
+const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export default function (eleventyConfig) {
   // Process photos and the product sheet before every build.
@@ -19,6 +22,14 @@ export default function (eleventyConfig) {
     });
   });
   eleventyConfig.addWatchTarget("content/");
+
+  // {% t "key" %}: the text in both languages; CSS shows the selected one.
+  eleventyConfig.addShortcode("t", (key) => {
+    const { ja, en } = lookup(key);
+    return `<span class="i18n" lang="ja">${escapeHtml(ja)}</span><span class="i18n" lang="en">${escapeHtml(en)}</span>`;
+  });
+  // {{ "key" | t("en") }}: the text in one language, for attributes and <title>.
+  eleventyConfig.addFilter("t", (key, lang) => escapeHtml(lookup(key)[lang]));
 
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy({ ".cache/img": "img", ".cache/data": "data" });

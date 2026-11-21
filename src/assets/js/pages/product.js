@@ -3,17 +3,12 @@
 import { loadProducts, queryParam, formatPrice, collectionUrl, TYPE_SET } from "../data.js";
 import { initGallery } from "../gallery.js";
 import { renderCards } from "../card.js";
+import { t, bilingual, bilingualBlock } from "../i18n.js";
+import { setTitle } from "../lang.js";
 
 // Detail rows, in display order. Empty fields are left out.
-const META = [
-  ["maker", "Maker"],
-  ["size", "Size"],
-  ["material", "Material"],
-  ["seal", "Seal"],
-  ["box", "Box"],
-  ["leadTime", "Lead time"],
-  ["care", "Care"],
-];
+// Labels come from i18n.js ("meta.<field>").
+const META = ["maker", "size", "material", "seal", "box", "leadTime", "care"];
 
 const $ = (id) => document.getElementById(id);
 
@@ -30,11 +25,11 @@ function renderEyebrow(product) {
 }
 
 function renderMeta(product) {
-  const rows = META.filter(([key]) => product[key]).map(([key, label]) => {
+  const rows = META.filter((key) => product[key]).map((key) => {
     const p = document.createElement("p");
     const k = document.createElement("span");
     k.className = "meta-key";
-    k.textContent = label;
+    k.append(t(`meta.${key}`));
     p.append(k, product[key]);
     return p;
   });
@@ -43,16 +38,19 @@ function renderMeta(product) {
 }
 
 // Blank lines in the sheet separate paragraphs.
-function renderDescription(product) {
-  const paragraphs = product.description
+function paragraphs(text) {
+  return text
     .split(/\n\s*\n/)
-    .filter((t) => t.trim())
-    .map((t) => {
+    .filter((part) => part.trim())
+    .map((part) => {
       const p = document.createElement("p");
-      p.textContent = t.trim();
+      p.textContent = part.trim();
       return p;
     });
-  $("productDescription").replaceChildren(...paragraphs);
+}
+
+function renderDescription(product) {
+  $("productDescription").replaceChildren(bilingualBlock(product.description, product.descriptionEn, paragraphs));
 }
 
 // Everything else in the same collection: the other pieces, and the
@@ -77,9 +75,9 @@ async function main() {
     return;
   }
 
-  document.title = product.name;
+  setTitle(product.name, product.nameEn);
   renderEyebrow(product);
-  $("productName").textContent = product.name;
+  $("productName").replaceChildren(bilingual(product.name, product.nameEn));
   $("productPrice").textContent = formatPrice(product.price);
   renderMeta(product);
   renderDescription(product);

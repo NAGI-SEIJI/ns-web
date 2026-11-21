@@ -1,6 +1,6 @@
 ---
 layout: layouts/base.njk
-title: Product
+titleKey: page.product
 permalink: /product.html
 styles: [product.css]
 scripts: [pages/product.js]
@@ -39,18 +39,18 @@ scripts: [pages/product.js]
     <p class="eyebrow" id="productEyebrow"></p>
     <h1 class="product-title" id="productName"></h1>
     <p class="price" id="productPrice"></p>
-    <p class="tax-note">Tax included.</p>
+    <p class="tax-note">{% t "product.taxIncluded" %}</p>
 
-    <button class="add-to-cart" type="button">Add to Cart</button>
+    <button class="add-to-cart" type="button">{% t "product.addToCart" %}</button>
 
     <div class="meta" id="productMeta"></div>
 
     <div class="description" id="productDescription"></div>
 
     <div class="info-footer">
-      <p class="contact-line">Please feel free to contact us about this piece.</p>
+      <p class="contact-line">{% t "product.contactLine" %}</p>
       <!-- @@PLACEHOLDER@@ contact link target -->
-      <a class="contact-link" href="#">&gt; Contact</a>
+      <a class="contact-link" href="#">{% t "product.contactLink" %}</a>
     </div>
   </section>
 
@@ -58,15 +58,15 @@ scripts: [pages/product.js]
 
 <!-- Other products in the same collection -->
 <section class="related" id="related" hidden>
-  <p class="eyebrow">Collection</p>
+  <p class="eyebrow">{% t "product.collection" %}</p>
   <h2 class="related-title" id="relatedTitle"></h2>
   <div class="card-grid" id="relatedGrid"></div>
 </section>
 
 <!-- Unknown or missing product code -->
 <main class="not-found" id="notFound" hidden>
-  <p>This piece could not be found.</p>
-  <a class="contact-link" href="/works.html">&gt; All works</a>
+  <p>{% t "product.notFound" %}</p>
+  <a class="contact-link" href="/works.html">{% t "works.allLink" %}</a>
 </main>
 
 <!-- Fullscreen lightbox -->

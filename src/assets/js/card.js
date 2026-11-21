@@ -2,13 +2,14 @@
 
 import { productUrl, formatPrice } from "./data.js";
 import { createFrame } from "./image.js";
+import { bilingual } from "./i18n.js";
 
 const CARD_SIZES = "(max-width: 960px) 50vw, 33vw";
 
 function text(tag, className, value) {
   const el = document.createElement(tag);
   el.className = className;
-  el.textContent = value;
+  el.append(value);
   return el;
 }
 
@@ -20,7 +21,10 @@ export function createCard(product) {
   const body = document.createElement("div");
   body.className = "card-body";
   if (product.type) body.append(text("p", "card-label", product.type));
-  body.append(text("p", "card-name", product.name), text("p", "card-price", formatPrice(product.price)));
+  body.append(
+    text("p", "card-name", bilingual(product.name, product.nameEn)),
+    text("p", "card-price", formatPrice(product.price)),
+  );
 
   card.append(createFrame(product.images[0], { sizes: CARD_SIZES, alt: product.name }), body);
   return card;

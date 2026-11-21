@@ -33,6 +33,8 @@ const COLUMNS = {
   "納期": "leadTime",
   "お手入れ": "care",
   "公開": "visible",
+  "商品名（英語）": "nameEn",
+  "説明（英語）": "descriptionEn",
 };
 const REQUIRED = ["name", "price", "code"];
 
@@ -160,6 +162,9 @@ export async function buildProducts({ productsFile, settingsFile, images, outFil
     products.push({
       ...fields,
       price,
+      // Missing English falls back to the Japanese text.
+      nameEn: row.nameEn || row.name,
+      descriptionEn: row.descriptionEn || row.description,
       leadTime: row.leadTime || defaults.leadTime || "",
       care: row.care || defaults.care || "",
       images: photos[row.code] ?? [],

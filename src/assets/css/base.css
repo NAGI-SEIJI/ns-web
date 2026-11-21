@@ -14,8 +14,44 @@ html {
   display: none !important;
 }
 
+/* ---------- Language ----------
+   Text exists in both languages (.i18n with lang="ja" / lang="en");
+   only the selected one shows. See assets/js/lang.js. */
+html:not(.lang-en) .i18n[lang="en"],
+html.lang-en .i18n[lang="ja"] {
+  display: none !important;
+}
+
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: #86987f;
+}
+
+.lang-toggle button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.lang-toggle button[aria-pressed="true"] {
+  color: #333831;
+}
+
+.lang-toggle button:hover {
+  color: #333831;
+}
+
 body {
-  font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
+  /* Jost has no Japanese characters; those fall through to Zen Kaku Gothic New. */
+  font-family: "Jost", "Zen Kaku Gothic New", "Helvetica Neue", Arial, sans-serif;
   font-weight: 300;
   background: #f2f0e7;
   color: #333831;
@@ -76,6 +112,7 @@ body {
 .header-left,
 .header-right {
   display: flex;
+  align-items: center;
   gap: 22px;
   flex: 1;
 }
@@ -128,7 +165,7 @@ body {
 }
 
 .logo-en {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
   font-weight: 500;
   font-size: 0.72rem;
   letter-spacing: 0.42em;

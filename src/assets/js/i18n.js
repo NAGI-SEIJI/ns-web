@@ -1,0 +1,87 @@
+// Every fixed piece of text on the site, in Japanese and English.
+//
+// Used in two places:
+//   - page templates, through the {% t "key" %} shortcode (eleventy.config.js)
+//   - browser code, through t() and bilingual() below
+// Both languages are always in the page; CSS shows the selected one
+// (see "Language" in base.css). Missing English falls back to Japanese.
+
+export const STRINGS = {
+  // Page titles
+  "page.home": { ja: "ホーム", en: "Home" },
+  "page.works": { ja: "すべての作品", en: "All works" },
+  "page.product": { ja: "作品", en: "Product" },
+
+  // Header and footer
+  "announcement": { ja: "お知らせ文（仮）", en: "Announcement text placeholder" },
+  "nav.home": { ja: "ホーム", en: "Home" },
+  "nav.collection": { ja: "コレクション", en: "Collection" },
+  "nav.craft": { ja: "ものづくり", en: "Craft" },
+  "nav.journal": { ja: "読みもの", en: "Journal" },
+  "nav.contact": { ja: "お問い合わせ", en: "Contact" },
+  "footer.text": { ja: "© フッター文（仮）", en: "© Footer text placeholder" },
+
+  // Product page
+  "product.taxIncluded": { ja: "税込", en: "Tax included." },
+  "product.addToCart": { ja: "カートに入れる", en: "Add to Cart" },
+  "product.contactLine": { ja: "この作品についてのお問い合わせは、お気軽にどうぞ。", en: "Please feel free to contact us about this piece." },
+  "product.contactLink": { ja: "> お問い合わせ", en: "> Contact" },
+  "product.collection": { ja: "コレクション", en: "Collection" },
+  "product.notFound": { ja: "作品が見つかりませんでした。", en: "This piece could not be found." },
+  "meta.maker": { ja: "作家", en: "Maker" },
+  "meta.size": { ja: "サイズ", en: "Size" },
+  "meta.material": { ja: "素材", en: "Material" },
+  "meta.seal": { ja: "落款", en: "Seal" },
+  "meta.box": { ja: "箱", en: "Box" },
+  "meta.leadTime": { ja: "納期", en: "Lead time" },
+  "meta.care": { ja: "お手入れ", en: "Care" },
+
+  // Works page
+  "works.eyebrow": { ja: "作品", en: "Works" },
+  "works.title": { ja: "すべての作品", en: "All works" },
+  "works.collection": { ja: "コレクション", en: "Collection" },
+  "works.empty": { ja: "該当する作品はありません。", en: "No works found." },
+  "works.allLink": { ja: "> すべての作品", en: "> All works" },
+};
+
+export const LANGS = ["ja", "en"];
+
+export function lookup(key) {
+  const entry = STRINGS[key];
+  if (!entry) throw new Error(`Unknown text key "${key}" (add it to assets/js/i18n.js)`);
+  return { ja: entry.ja, en: entry.en || entry.ja };
+}
+
+// ---------- Browser helpers ----------
+
+// Two spans, one per language. Missing English falls back to Japanese.
+export function bilingual(ja, en) {
+  const fragment = document.createDocumentFragment();
+  for (const [lang, value] of [["ja", ja], ["en", en || ja]]) {
+    const span = document.createElement("span");
+    span.className = "i18n";
+    span.lang = lang;
+    span.textContent = value;
+    fragment.append(span);
+  }
+  return fragment;
+}
+
+export function t(key) {
+  const { ja, en } = lookup(key);
+  return bilingual(ja, en);
+}
+
+// One block per language, each built by `build(text)`. For content that
+// is more than a line of text, like a description split into paragraphs.
+export function bilingualBlock(ja, en, build) {
+  const fragment = document.createDocumentFragment();
+  for (const [lang, value] of [["ja", ja], ["en", en || ja]]) {
+    const div = document.createElement("div");
+    div.className = "i18n";
+    div.lang = lang;
+    div.append(...build(value));
+    fragment.append(div);
+  }
+  return fragment;
+}

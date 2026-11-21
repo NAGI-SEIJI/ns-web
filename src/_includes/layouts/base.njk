@@ -1,16 +1,23 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-title-ja="{{ titleKey | t('ja') }}" data-title-en="{{ titleKey | t('en') }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ title }}</title>
+  <title>{{ titleKey | t("ja") }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <script>
-    try { if (sessionStorage.getItem("announcement-dismissed")) document.documentElement.classList.add("announcement-dismissed"); } catch (e) {}
+    // Applied before the page draws: saved language and announcement state.
+    try {
+      if (localStorage.getItem("lang") === "en") {
+        document.documentElement.classList.add("lang-en");
+        document.documentElement.lang = "en";
+      }
+      if (sessionStorage.getItem("announcement-dismissed")) document.documentElement.classList.add("announcement-dismissed");
+    } catch (e) {}
   </script>
   {%- for sheet in styles %}
   <link rel="stylesheet" href="/assets/css/{{ sheet }}">
@@ -25,6 +32,7 @@
   {% include "partials/footer.njk" %}
 
   <script type="module" src="/assets/js/announcement.js"></script>
+  <script type="module" src="/assets/js/lang.js"></script>
   {%- for module in scripts %}
   <script type="module" src="/assets/js/{{ module }}"></script>
   {%- endfor %}

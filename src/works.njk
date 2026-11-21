@@ -1,6 +1,6 @@
 ---
 layout: layouts/base.njk
-title: All works
+titleKey: page.works
 permalink: /works.html
 styles: [works.css]
 scripts: [pages/works.js]
@@ -9,14 +9,14 @@ scripts: [pages/works.js]
      Filled in by assets/js/pages/works.js. -->
 <main class="works">
   <header class="works-header">
-    <p class="eyebrow" id="worksEyebrow">Works</p>
-    <h1 class="works-title" id="worksTitle">All works</h1>
+    <p class="eyebrow" id="worksEyebrow">{% t "works.eyebrow" %}</p>
+    <h1 class="works-title" id="worksTitle">{% t "works.title" %}</h1>
   </header>
 
   <div class="card-grid" id="worksGrid"></div>
 
   <div class="works-empty" id="worksEmpty" hidden>
-    <p>No works found.</p>
-    <a class="contact-link" href="/works.html">&gt; All works</a>
+    <p>{% t "works.empty" %}</p>
+    <a class="contact-link" href="/works.html">{% t "works.allLink" %}</a>
   </div>
 </main>

@@ -24,6 +24,16 @@ export function setTitle(ja, en) {
   applyTitle();
 }
 
+// Inputs carry their placeholder in both languages:
+// data-placeholder-ja / data-placeholder-en.
+function applyPlaceholders() {
+  const lang = currentLang() === "en" ? "placeholderEn" : "placeholderJa";
+  document.querySelectorAll("[data-placeholder-ja]").forEach((input) => {
+    input.placeholder = input.dataset[lang] || input.dataset.placeholderJa;
+    input.setAttribute("aria-label", input.placeholder);
+  });
+}
+
 function updateToggle() {
   document.querySelectorAll("[data-set-lang]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.setLang === currentLang()));
@@ -35,6 +45,7 @@ export function setLang(lang) {
   root.lang = lang;
   try { localStorage.setItem(KEY, lang); } catch (e) {}
   applyTitle();
+  applyPlaceholders();
   updateToggle();
 }
 
@@ -42,4 +53,5 @@ document.querySelectorAll("[data-set-lang]").forEach((button) => {
   button.addEventListener("click", () => setLang(button.dataset.setLang));
 });
 applyTitle();
+applyPlaceholders();
 updateToggle();

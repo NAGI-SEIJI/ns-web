@@ -11,6 +11,11 @@ scripts: [pages/works.js]
   <header class="works-header">
     <p class="eyebrow" id="worksEyebrow">{% t "works.eyebrow" %}</p>
     <h1 class="works-title" id="worksTitle">{% t "works.title" %}</h1>
+    <input class="works-search" id="worksSearch" type="search" autocomplete="off"
+      data-placeholder-ja="{{ 'works.search' | t('ja') }}"
+      data-placeholder-en="{{ 'works.search' | t('en') }}"
+      placeholder="{{ 'works.search' | t('ja') }}"
+      aria-label="{{ 'works.search' | t('ja') }}">
   </header>
 
   <div class="card-grid" id="worksGrid"></div>

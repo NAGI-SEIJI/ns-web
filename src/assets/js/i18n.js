@@ -20,6 +20,9 @@ export const STRINGS = {
   "nav.journal": { ja: "ジャーナル", en: "Journal" }, // articles and news together
   "nav.contact": { ja: "お問い合わせ", en: "Contact" },
   "footer.text": { ja: "© フッター文（仮）", en: "© Footer text placeholder" },
+  "footer.shipping": { ja: "配送・返品", en: "Shipping & Returns" },
+  "footer.legal": { ja: "特定商取引法に基づく表記", en: "Legal Notice" },
+  "footer.privacy": { ja: "プライバシーポリシー", en: "Privacy Policy" },
 
   // Product page
   "product.taxIncluded": { ja: "税込", en: "Tax included." },
@@ -41,6 +44,7 @@ export const STRINGS = {
   "works.title": { ja: "すべての作品", en: "All works" },
   "works.collection": { ja: "コレクション", en: "Collection" },
   "works.empty": { ja: "該当する作品はありません。", en: "No works found." },
+  "works.search": { ja: "作品を検索", en: "Search works" },
   "works.allLink": { ja: "> すべての作品", en: "> All works" },
 };
 

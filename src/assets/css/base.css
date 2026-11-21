@@ -214,6 +214,24 @@ body {
   gap: 18px;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 32px;
+}
+
+.footer-links a {
+  color: #333831;
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+}
+
+.footer-links a:hover {
+  color: #86987f;
+}
+
 .site-footer p {
   font-size: 0.75rem;
   letter-spacing: 0.14em;

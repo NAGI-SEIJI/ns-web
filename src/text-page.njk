@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+styles: [journal.css]
+pagination:
+  data: textPages
+  size: 1
+  alias: doc
+permalink: "/{{ doc.slug }}.html"
+eleventyComputed:
+  pageTitle:
+    ja: "{{ doc.title }}"
+    en: "{{ doc.titleEn }}"
+---
+{#- Plain text pages (shipping, legal notice, privacy policy), one per file
+    in content/pages/. Uses the journal entry's reading layout. -#}
+<main class="journal-entry">
+  <header class="journal-entry-header">
+    <h1 class="journal-entry-title"><span class="i18n" lang="ja">{{ doc.title | escape }}</span><span class="i18n" lang="en">{{ doc.titleEn | escape }}</span></h1>
+  </header>
+
+  <div class="journal-entry-body">
+    <div class="i18n" lang="ja">{{ doc.html | safe }}</div>
+    <div class="i18n" lang="en">{{ doc.htmlEn | safe }}</div>
+  </div>
+</main>

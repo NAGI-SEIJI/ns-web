@@ -8,8 +8,9 @@
 //                                 ---
 //   content/pages/about.en.md   English body (optional)
 //
-// The text before the first "## heading" is the lead; each "## heading"
-// starts a section. Missing English falls back to the Japanese.
+// About uses the text before the first "## heading" as its lead and each
+// "## heading" as a section with a photo. The other pages show the text as
+// written. Missing English falls back to the Japanese.
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -34,11 +35,15 @@ export async function readPage(dir, name) {
     contentEn = matter(await readFile(path.join(dir, `${name}.en.md`), "utf8")).content;
   } catch {}
 
-  const ja = split(md.render(content));
+  const html = md.render(content);
+  const htmlEn = contentEn ? md.render(contentEn) : html;
   return {
+    slug: name,
     title: String(data.title),
     titleEn: String(data.titleEn || data.title),
-    ja,
-    en: contentEn ? split(md.render(contentEn)) : ja,
+    html,
+    htmlEn,
+    ja: split(html),
+    en: split(htmlEn),
   };
 }

@@ -37,6 +37,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("pages", async () => ({
     about: await readPage("content/pages", "about"),
   }));
+  // Plain text pages, one page each (see src/text-page.njk).
+  eleventyConfig.addGlobalData("textPages", () =>
+    Promise.all(["shipping", "legal", "privacy"].map((name) => readPage("content/pages", name))),
+  );
 
   // {% t "key" %}: the text in both languages; CSS shows the selected one.
   eleventyConfig.addShortcode("t", (key) => {

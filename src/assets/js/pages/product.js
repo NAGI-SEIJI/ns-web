@@ -6,6 +6,9 @@ import { renderCards } from "../card.js";
 import { t, bilingual, bilingualBlock } from "../i18n.js";
 import { setTitle } from "../lang.js";
 
+// Names longer than this (in characters, either language) get a smaller title.
+const LONG_NAME = 24;
+
 // Detail rows, in display order. Empty fields are left out.
 // Labels come from i18n.js ("meta.<field>").
 const META = ["maker", "size", "material", "seal", "box", "leadTime", "care"];
@@ -78,6 +81,7 @@ async function main() {
   setTitle(product.name, product.nameEn);
   renderEyebrow(product);
   $("productName").replaceChildren(bilingual(product.name, product.nameEn));
+  $("productName").classList.toggle("is-long", Math.max(product.name.length, product.nameEn.length) > LONG_NAME);
   $("productPrice").textContent = formatPrice(product.price);
   renderMeta(product);
   renderDescription(product);

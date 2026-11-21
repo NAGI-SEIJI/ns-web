@@ -161,6 +161,13 @@
   line-height: 1.25;
   letter-spacing: 0.01em;
   margin-bottom: 26px;
+  text-wrap: balance; /* long names wrap into even lines */
+}
+
+/* Set by product.js when the name is long, so it stays a heading
+   rather than a wall of large text. */
+.product-title.is-long {
+  font-size: 1.7rem;
 }
 
 .price {

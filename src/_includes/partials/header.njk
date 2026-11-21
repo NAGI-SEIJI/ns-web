@@ -11,6 +11,10 @@
 <header class="site-header">
   <div class="header-inner">
     <div class="header-left">
+      <!-- Phones only: opens the menu below as a full-screen list -->
+      <button class="menu-open" id="menuOpen" type="button" aria-label="Menu" aria-controls="siteMenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button type="button" data-set-lang="ja" aria-pressed="true">JA</button>
         <span aria-hidden="true">/</span>
@@ -32,13 +36,29 @@
     </div>
   </div>
 
-  <nav class="site-nav">
-    <a href="/">{% t "nav.home" %}</a>
-    <a href="/works.html">{% t "nav.works" %}</a>
-    <!-- @@PLACEHOLDER@@ link targets for About, Journal and Contact (pages not built yet) -->
-    <a href="#">{% t "nav.about" %}</a>
-    <a href="#">{% t "nav.journal" %}</a>
-    <a href="#">{% t "nav.contact" %}</a>
-  </nav>
+  <!-- The menu. On computers it is the row of links under the logo; on
+       phones it becomes a full-screen list (see "Phone menu" in base.css). -->
+  <div class="menu" id="siteMenu">
+    <button class="menu-close" id="menuClose" type="button" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+
+    <nav class="site-nav">
+      <a href="/">{% t "nav.home" %}</a>
+      <a href="/works.html">{% t "nav.works" %}</a>
+      <!-- @@PLACEHOLDER@@ link targets for About, Journal and Contact (pages not built yet) -->
+      <a href="#">{% t "nav.about" %}</a>
+      <a href="#">{% t "nav.journal" %}</a>
+      <a href="#">{% t "nav.contact" %}</a>
+    </nav>
+
+    <div class="menu-lang">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-set-lang="ja" aria-pressed="true">JA</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
 </header>
 

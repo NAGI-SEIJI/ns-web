@@ -17,6 +17,7 @@ export function createCard(product) {
   const card = document.createElement("a");
   card.className = "card";
   card.href = productUrl(product);
+  card.title = product.nameEn && product.nameEn !== product.name ? `${product.name} / ${product.nameEn}` : product.name;
 
   const body = document.createElement("div");
   body.className = "card-body";

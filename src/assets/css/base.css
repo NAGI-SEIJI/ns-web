@@ -14,6 +14,18 @@ html {
   display: none !important;
 }
 
+/* Japanese text breaks between natural phrases instead of mid-word
+   (Chrome and Edge; other browsers ignore this and break as usual).
+   Very long unbroken strings, like product codes, may break anywhere
+   rather than overflow. */
+:lang(ja) {
+  word-break: auto-phrase;
+}
+
+body {
+  overflow-wrap: break-word;
+}
+
 /* ---------- Language ----------
    Text exists in both languages (.i18n with lang="ja" / lang="en");
    only the selected one shows. See assets/js/lang.js. */
@@ -238,14 +250,94 @@ body {
   color: #86987f;
 }
 
+/* ---------- Phone menu ----------
+   On computers the menu wrapper is invisible to layout and only the row
+   of links shows. On phones (see Responsive below) it becomes a
+   full-screen list opened by the menu button. */
+.menu {
+  display: contents;
+}
+
+.menu-open,
+.menu-close,
+.menu-lang {
+  display: none;
+}
+
+.menu-open,
+.menu-close {
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  margin: -9px;
+  background: none;
+  border: 0;
+  color: #333831;
+  cursor: pointer;
+}
+
+.menu-open svg,
+.menu-close svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .site-header {
-    padding: 20px 24px 0;
+    padding: 20px 24px;
+  }
+
+  .header-left > .lang-toggle {
+    display: none;
+  }
+
+  .menu-open {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    flex-direction: column;
+    padding: 88px 32px 48px;
+    background: #f2f0e7;
+    overflow-y: auto;
+  }
+
+  .menu.is-open {
+    display: flex;
+  }
+
+  .menu-close {
+    display: block;
+    position: absolute;
+    top: 28px;
+    right: 33px;
   }
 
   .site-nav {
-    gap: 24px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+
+  .site-nav a {
+    padding: 18px 0;
+    border-bottom: 1px solid #e0ddcf;
+    font-size: 0.95rem;
+  }
+
+  .menu-lang {
+    display: block;
+    margin-top: 36px;
+  }
+
+  .menu-lang .lang-toggle {
+    font-size: 0.85rem;
+    gap: 10px;
   }
 }

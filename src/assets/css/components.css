@@ -66,11 +66,18 @@
   margin-bottom: 6px;
 }
 
+/* Long names stop after two lines with "…"; the full name is on the
+   product page and in the card's hover text. */
 .card-name {
   font-family: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
   font-weight: 500;
   font-size: 1.2rem;
   line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 
 .card-price {
@@ -83,5 +90,9 @@
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 40px 20px;
+  }
+
+  .card-name {
+    font-size: 1.05rem;
   }
 }

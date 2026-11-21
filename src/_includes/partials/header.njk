@@ -32,7 +32,10 @@
     <div class="header-right">
       <!-- @@PLACEHOLDER@@ account and cart icons -->
       <span class="icon-placeholder" aria-label="account"></span>
-      <span class="icon-placeholder" aria-label="cart"></span>
+      <a class="cart-link" href="/cart.html" aria-label="{{ 'nav.cart' | t('en') }}">
+        <span class="icon-placeholder"></span>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </a>
     </div>
   </div>
 

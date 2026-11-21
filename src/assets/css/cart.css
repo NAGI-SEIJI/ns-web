@@ -1,0 +1,163 @@
+/* ---------- Cart page ---------- */
+.cart {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 72px 48px 110px;
+}
+
+.cart-title {
+  font-family: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
+  font-weight: 500;
+  font-size: 2.35rem;
+  line-height: 1.25;
+  margin-bottom: 48px;
+}
+
+.cart-lines {
+  list-style: none;
+  border-top: 1px solid #e0ddcf;
+}
+
+/* photo | name, price, remove | quantity | line total */
+.cart-line {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto 120px;
+  align-items: center;
+  gap: 28px;
+  padding: 24px 0;
+  border-bottom: 1px solid #e0ddcf;
+}
+
+.cart-line-photo .frame {
+  border: 1px solid #ddd9c9;
+}
+
+.cart-line-name {
+  display: block;
+  color: #333831;
+  text-decoration: none;
+  font-family: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.cart-line-name:hover {
+  color: #86987f;
+}
+
+.cart-line-price {
+  font-size: 0.85rem;
+  color: #4a4f47;
+  margin-top: 4px;
+}
+
+.cart-line-remove {
+  margin-top: 10px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: #86987f;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cart-line-remove:hover {
+  color: #333831;
+}
+
+.cart-qty {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd9c9;
+}
+
+.cart-qty-button {
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 1rem;
+  color: #333831;
+  cursor: pointer;
+}
+
+.cart-qty-button:hover {
+  background: #e7e4d8;
+}
+
+.cart-qty-value {
+  min-width: 32px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.cart-line-total {
+  text-align: right;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.cart-summary {
+  margin-left: auto;
+  max-width: 380px;
+  padding-top: 32px;
+}
+
+.cart-subtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.cart-subtotal-label {
+  font-size: 0.85rem;
+  color: #4a4f47;
+}
+
+.cart-subtotal-value {
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+}
+
+.cart-note {
+  font-size: 0.78rem;
+  color: #86987f;
+  margin: 8px 0 28px;
+}
+
+.cart-empty p {
+  font-size: 0.92rem;
+  color: #4a4f47;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 960px) {
+  .cart {
+    padding: 48px 24px 80px;
+  }
+
+  /* photo | name, price, remove
+     photo | quantity, line total */
+  .cart-line {
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "photo info info"
+      "photo qty total";
+    gap: 12px 16px;
+  }
+
+  .cart-line-photo { grid-area: photo; align-self: start; }
+  .cart-line-info { grid-area: info; }
+  .cart-qty { grid-area: qty; justify-self: start; }
+  .cart-line-total { grid-area: total; }
+
+  .cart-summary {
+    max-width: none;
+  }
+}

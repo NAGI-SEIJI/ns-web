@@ -11,6 +11,7 @@ export const STRINGS = {
   "page.home": { ja: "ホーム", en: "Home" },
   "page.works": { ja: "すべての作品", en: "All works" },
   "page.product": { ja: "作品", en: "Product" },
+  "page.cart": { ja: "カート", en: "Cart" },
 
   // Header and footer
   "announcement": { ja: "お知らせ文（仮）", en: "Announcement text placeholder" },
@@ -19,6 +20,7 @@ export const STRINGS = {
   "nav.about": { ja: "凪青磁について", en: "About" },
   "nav.journal": { ja: "ジャーナル", en: "Journal" }, // articles and news together
   "nav.contact": { ja: "お問い合わせ", en: "Contact" },
+  "nav.cart": { ja: "カート", en: "Cart" },
   "footer.text": { ja: "© フッター文（仮）", en: "© Footer text placeholder" },
   "footer.shipping": { ja: "配送・返品", en: "Shipping & Returns" },
   "footer.legal": { ja: "特定商取引法に基づく表記", en: "Legal Notice" },
@@ -27,6 +29,7 @@ export const STRINGS = {
   // Product page
   "product.taxIncluded": { ja: "税込", en: "Tax included." },
   "product.addToCart": { ja: "カートに入れる", en: "Add to Cart" },
+  "product.added": { ja: "カートに追加しました", en: "Added to Cart" },
   "product.contactLine": { ja: "この作品についてのお問い合わせは、お気軽にどうぞ。", en: "Please feel free to contact us about this piece." },
   "product.contactLink": { ja: "> お問い合わせ", en: "> Contact" },
   "product.collection": { ja: "コレクション", en: "Collection" },
@@ -38,6 +41,17 @@ export const STRINGS = {
   "meta.box": { ja: "箱", en: "Box" },
   "meta.leadTime": { ja: "納期", en: "Lead time" },
   "meta.care": { ja: "お手入れ", en: "Care" },
+
+  // Cart page
+  "cart.title": { ja: "カート", en: "Cart" },
+  "cart.empty": { ja: "カートに商品はありません。", en: "Your cart is empty." },
+  "cart.browse": { ja: "> 作品を見る", en: "> Browse works" },
+  "cart.remove": { ja: "削除", en: "Remove" },
+  "cart.decrease": { ja: "数量を減らす", en: "Decrease quantity" },
+  "cart.increase": { ja: "数量を増やす", en: "Increase quantity" },
+  "cart.subtotal": { ja: "小計（税込）", en: "Subtotal (tax included)" },
+  "cart.shippingNote": { ja: "送料はご購入手続きの際に計算されます。", en: "Shipping is calculated at checkout." },
+  "cart.checkout": { ja: "ご購入手続きへ", en: "Checkout" },
 
   // Works page
   "works.eyebrow": { ja: "作品", en: "Works" },

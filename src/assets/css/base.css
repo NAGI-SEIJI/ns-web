@@ -156,6 +156,28 @@ body {
   height: 40px;
 }
 
+/* ---------- Header cart ---------- */
+.cart-link {
+  position: relative;
+  display: block;
+  line-height: 0;
+}
+
+.cart-count {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #333831;
+  color: #f2f0e7;
+  font-size: 0.65rem;
+  line-height: 17px;
+  text-align: center;
+}
+
 /* ---------- Logo ---------- */
 /* Letter-spaced text leaves trailing space after the last letter;
    the matching left padding keeps each line visually centred. */

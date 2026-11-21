@@ -5,6 +5,7 @@ import { initGallery } from "../gallery.js";
 import { renderCards } from "../card.js";
 import { t, bilingual, bilingualBlock } from "../i18n.js";
 import { setTitle } from "../lang.js";
+import { addToCart } from "../cart.js";
 
 // Names longer than this (in characters, either language) get a smaller title.
 const LONG_NAME = 24;
@@ -69,6 +70,20 @@ function renderRelated(product, products) {
   $("related").hidden = false;
 }
 
+// Adds one per click; quantities are changed on the cart page.
+// The button briefly confirms, then returns to its label.
+function initAddToCart(product) {
+  const button = $("addToCart");
+  const label = [...button.childNodes];
+  let timer;
+  button.addEventListener("click", () => {
+    addToCart(product.code);
+    button.replaceChildren(t("product.added"));
+    clearTimeout(timer);
+    timer = setTimeout(() => button.replaceChildren(...label), 1600);
+  });
+}
+
 async function main() {
   const products = await loadProducts();
   const product = products.find((p) => p.code === queryParam("id"));
@@ -87,6 +102,7 @@ async function main() {
   renderDescription(product);
   $("product").hidden = false;
   initGallery(product.images, product.name);
+  initAddToCart(product);
   renderRelated(product, products);
 }
 

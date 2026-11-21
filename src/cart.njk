@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+titleKey: page.cart
+permalink: /cart.html
+styles: [cart.css]
+scripts: [pages/cart.js]
+---
+<!-- Filled in by assets/js/pages/cart.js from the cart and the product list. -->
+<main class="cart">
+  <h1 class="cart-title">{% t "cart.title" %}</h1>
+
+  <div id="cartFull" hidden>
+    <ul class="cart-lines" id="cartLines"></ul>
+
+    <div class="cart-summary">
+      <p class="cart-subtotal">
+        <span class="cart-subtotal-label">{% t "cart.subtotal" %}</span>
+        <span class="cart-subtotal-value" id="cartSubtotal"></span>
+      </p>
+      <p class="cart-note">{% t "cart.shippingNote" %}</p>
+      <!-- @@PLACEHOLDER@@ checkout: connects to the payment provider once it is known (assets/js/checkout.js) -->
+      <button class="add-to-cart cart-checkout" id="cartCheckout" type="button">{% t "cart.checkout" %}</button>
+    </div>
+  </div>
+
+  <div class="cart-empty" id="cartEmpty" hidden>
+    <p>{% t "cart.empty" %}</p>
+    <a class="contact-link" href="/works.html">{% t "cart.browse" %}</a>
+  </div>
+</main>

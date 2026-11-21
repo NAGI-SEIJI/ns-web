@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — Design Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Announcement bar -->
+  <div class="announcement">Announcement text placeholder — complimentary shipping</div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <span class="icon-placeholder" aria-label="search"></span>
+      </div>
+
+      <div class="header-logo">
+        <span class="logo-placeholder" aria-label="logo"></span>
+      </div>
+
+      <div class="header-right">
+        <span class="icon-placeholder" aria-label="account"></span>
+        <span class="icon-placeholder" aria-label="wishlist"></span>
+        <span class="icon-placeholder" aria-label="cart"></span>
+      </div>
+    </div>
+
+    <nav class="site-nav">
+      <a href="#">Home</a>
+      <a href="#">Collection</a>
+      <a href="#">Craft</a>
+      <a href="#">Journal</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Product -->
+  <main class="product">
+
+    <!-- Gallery -->
+    <section class="gallery">
+      <figure class="main-image">
+        <img id="mainImage" src="product.jpg" alt="Product image">
+
+        <button class="gallery-arrow arrow-prev" id="arrowPrev" aria-label="Previous image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="gallery-arrow arrow-next" id="arrowNext" aria-label="Next image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <button class="enlarge-btn" id="enlargeBtn" aria-label="Enlarge image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="10.5" cy="10.5" r="6.5"/>
+            <path d="M15.5 15.5L21 21"/>
+            <path d="M10.5 7.5v6M7.5 10.5h6"/>
+          </svg>
+        </button>
+      </figure>
+
+      <div class="dots" id="dots" aria-label="Image position"></div>
+
+      <div class="thumbs-viewport">
+        <div class="thumbs-track" id="thumbsTrack">
+          <button class="thumb is-active" data-src="product.jpg"><img src="product.jpg" alt="Thumbnail 1"></button>
+          <button class="thumb" data-src="detail_1.jpg"><img src="detail_1.jpg" alt="Thumbnail 2"></button>
+          <button class="thumb" data-src="detail_2.jpg"><img src="detail_2.jpg" alt="Thumbnail 3"></button>
+          <button class="thumb" data-src="detail_3.jpg"><img src="detail_3.jpg" alt="Thumbnail 4"></button>
+          <button class="thumb" data-src="detail_4.jpg"><img src="detail_4.jpg" alt="Thumbnail 5"></button>
+          <button class="thumb" data-src="detail_5.jpg"><img src="detail_5.jpg" alt="Thumbnail 6"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info -->
+    <section class="info">
+      <p class="eyebrow">Collection placeholder</p>
+      <h1 class="product-title">Product Title Placeholder</h1>
+      <p class="price">¥000,000</p>
+      <p class="tax-note">Tax included.</p>
+
+      <button class="add-to-cart" type="button">Add to Cart</button>
+
+      <div class="meta">
+        <p><span class="meta-key">Period</span>Placeholder</p>
+        <p><span class="meta-key">Size</span>H 00.0cm &nbsp;W 00.0cm</p>
+      </div>
+
+      <div class="description">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+      </div>
+
+      <div class="info-footer">
+        <p class="contact-line">Please feel free to contact us about this piece.</p>
+        <a class="contact-link" href="#">&gt; Contact</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <span class="footer-mark logo-placeholder small"></span>
+    <p>© Footer text placeholder</p>
+  </footer>
+
+  <!-- Fullscreen lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close fullscreen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <img id="lightboxImage" src="product.jpg" alt="Product image fullscreen">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

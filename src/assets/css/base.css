@@ -107,6 +107,44 @@ body {
   height: 40px;
 }
 
+/* ---------- Logo ---------- */
+/* Letter-spaced text leaves trailing space after the last letter;
+   the matching left padding keeps each line visually centred. */
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #333831;
+  text-decoration: none;
+}
+
+.logo-ja {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 500;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+}
+
+.logo-en {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  margin-top: 6px;
+}
+
+.logo-small .logo-ja {
+  font-size: 1.1rem;
+}
+
+.logo-small .logo-en {
+  font-size: 0.6rem;
+  margin-top: 3px;
+}
+
 /* ---------- Nav ---------- */
 .site-nav {
   display: flex;

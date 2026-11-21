@@ -8,6 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/base.css">
+  <script>
+    try { if (sessionStorage.getItem("announcement-dismissed")) document.documentElement.classList.add("announcement-dismissed"); } catch (e) {}
+  </script>
   {%- for sheet in styles %}
   <link rel="stylesheet" href="/assets/css/{{ sheet }}">
   {%- endfor %}
@@ -20,6 +23,7 @@
 
   {% include "partials/footer.njk" %}
 
+  <script type="module" src="/assets/js/announcement.js"></script>
   {%- for module in scripts %}
   <script type="module" src="/assets/js/{{ module }}"></script>
   {%- endfor %}

@@ -21,8 +21,8 @@ eleventyComputed:
     <h1 class="journal-entry-title"><span class="i18n" lang="ja">{{ entry.title | escape }}</span><span class="i18n" lang="en">{{ entry.titleEn | escape }}</span></h1>
   </header>
 
-  <!-- @@PLACEHOLDER@@ entry photo, not chosen yet (outlined box) -->
-  <div class="frame is-placeholder journal-entry-photo"></div>
+  <!-- @@PLACEHOLDER@@ entry photo, not chosen yet (solid box) -->
+  <div class="frame is-placeholder-solid journal-entry-photo"></div>
 
   <div class="journal-entry-body">
     <div class="i18n" lang="ja">{{ entry.html | safe }}</div>

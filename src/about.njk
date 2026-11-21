@@ -13,8 +13,8 @@ eleventyComputed:
 {%- macro body(page) %}
   <div class="about-lead">{{ page.lead | safe }}</div>
 
-  <!-- @@PLACEHOLDER@@ main photo, not chosen yet (outlined box) -->
-  <div class="frame is-placeholder about-photo-wide"></div>
+  <!-- @@PLACEHOLDER@@ main photo, not chosen yet (solid box) -->
+  <div class="frame is-placeholder-solid about-photo-wide"></div>
 
   {%- for section in page.sections %}
   <section class="about-section{% if loop.index is even %} is-reversed{% endif %}">
@@ -22,8 +22,8 @@ eleventyComputed:
       <p class="about-number">{{ "0" if loop.index < 10 }}{{ loop.index }}</p>
       {{ section | safe }}
     </div>
-    <!-- @@PLACEHOLDER@@ section photo, not chosen yet (outlined box) -->
-    <div class="frame is-placeholder about-photo"></div>
+    <!-- @@PLACEHOLDER@@ section photo, not chosen yet (solid box) -->
+    <div class="frame is-placeholder-solid about-photo"></div>
   </section>
   {%- endfor %}
 {%- endmacro %}

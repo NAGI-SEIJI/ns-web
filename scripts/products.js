@@ -39,8 +39,9 @@ const COLUMNS = {
 const REQUIRED = ["name", "price", "code"];
 
 // Settings sheet: 項目 -> field name.
-// The first two are product defaults; the rest are the shop's contact
-// details, shown on the contact page (blank ones are left out).
+// The first two are product defaults; then the shop's contact details,
+// shown on the contact page (blank ones are left out); then the photo at
+// the top of the home page (a photo's file name, e.g. K-18-4).
 const SETTINGS = {
   "納期（既定）": "leadTime",
   "お手入れ（既定）": "care",
@@ -50,6 +51,7 @@ const SETTINGS = {
   "所在地": "address",
   "Instagram": "instagram",
   "YouTube": "youtube",
+  "トップ画像": "heroImage",
 };
 
 // Values in the 公開 column that hide a product.

@@ -25,6 +25,11 @@
   opacity: 1;
 }
 
+/* Solid box: filler for page photos (About, journal) not supplied yet. */
+.frame.is-placeholder-solid {
+  background: #aebcb0;
+}
+
 /* Outlined box: a photo that has not been chosen yet. */
 .frame.is-placeholder {
   background: transparent;

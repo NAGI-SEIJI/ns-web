@@ -8,8 +8,12 @@ scripts: [pages/home.js]
 
   <!-- Opening image and tagline -->
   <section class="home-hero">
-    <!-- @@PLACEHOLDER@@ main photo, not chosen yet (outlined box) -->
-    <div class="frame is-placeholder home-hero-image"></div>
+    {#- The photo named in content/settings.csv (トップ画像). -#}
+    {%- set frameImage = images | findImage(settings.heroImage) %}
+    {%- set frameSizes = "(max-width: 960px) 100vw, 1300px" %}
+    {%- set frameAlt = "" %}
+    {%- set frameClass = "home-hero-image" %}
+    {% include "partials/frame.njk" %}
     <!-- @@PLACEHOLDER@@ tagline: draft copy, to be confirmed by the client -->
     <h1 class="home-tagline">{% t "home.tagline" %}</h1>
     <p class="home-lead">{% t "home.lead" %}</p>

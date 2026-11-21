@@ -1,0 +1,16 @@
+{#- A product photo frame built into the page (see .frame in components.css).
+    Expects `frameImage` (an entry from the image list, or empty for an
+    outlined placeholder), `frameSizes`, `frameAlt` and `frameClass`.
+    Built-in frames show immediately, without the fade used for photos
+    loaded by script. -#}
+{%- if frameImage %}
+<div class="frame {{ frameClass }}" style="--frame-color: {{ frameImage.color }}">
+  <img class="is-loaded" src="{{ imageBase }}{{ (frameImage.sizes | last).file }}"
+    srcset="{% for s in frameImage.sizes %}{{ imageBase }}{{ s.file }} {{ s.w }}w{% if not loop.last %}, {% endif %}{% endfor %}"
+    sizes="{{ frameSizes }}" width="{{ frameImage.width }}" height="{{ frameImage.height }}"
+    alt="{{ frameAlt | escape }}" fetchpriority="high" decoding="async">
+</div>
+{%- else %}
+<!-- @@PLACEHOLDER@@ photo not chosen yet (outlined box) -->
+<div class="frame is-placeholder {{ frameClass }}"></div>
+{%- endif %}

@@ -4,6 +4,9 @@ import { buildProducts, readSettings } from "./scripts/products.js";
 import { lookup } from "./src/assets/js/i18n.js";
 import { readJournal, journalCategories } from "./scripts/journal.js";
 import { readPage } from "./scripts/pages.js";
+import { IMAGE_HOST } from "./src/assets/js/image-host.js";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 
 const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -36,6 +39,20 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("journal", () => readJournal("content/journal"));
   eleventyConfig.addFilter("journalCategories", journalCategories);
   eleventyConfig.addFilter("head", (list, n) => list.slice(0, n));
+
+  // Photos for frames built into pages (see partials/frame.njk). The image
+  // list is written by the image step above, which runs before this data.
+  eleventyConfig.addGlobalData("imageBase", IMAGE_HOST || "/img/");
+  eleventyConfig.addGlobalData("images", async () => JSON.parse(await readFile(".cache/data/images.json", "utf8")));
+  // Finds a photo by its file name, with or without folder and extension
+  // ("K-18-4", "K-18-4.jpg" or "K-18/K-18-4.jpg"). Empty if not found.
+  eleventyConfig.addFilter("findImage", (images, name) => {
+    const want = path.parse(String(name || "").trim()).name.toLowerCase();
+    if (!want) return null;
+    const key = Object.keys(images).find((k) => path.parse(k).name.toLowerCase() === want);
+    if (!key) console.warn(`[images] photo "${name}" not found in content/images/`);
+    return key ? images[key] : null;
+  });
 
   // Text pages from content/pages/.
   eleventyConfig.addGlobalData("pages", async () => ({

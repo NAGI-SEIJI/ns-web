@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+titleKey: page.contact
+permalink: /contact.html
+styles: [contact.css]
+---
+{#- Ways to reach the shop, from content/settings.csv. Blank ones are left out.
+    Email and phone become tap-to-email / tap-to-call links; web addresses become links. -#}
+{%- set rows = [
+  ["email", "contact.email"],
+  ["phone", "contact.phone"],
+  ["hours", "contact.hours"],
+  ["address", "contact.address"],
+  ["instagram", "contact.instagram"],
+  ["youtube", "contact.youtube"]
+] -%}
+<main class="contact">
+  <h1 class="contact-title">{% t "contact.title" %}</h1>
+  <!-- @@PLACEHOLDER@@ contact introduction text -->
+  <p class="contact-intro">{% t "contact.intro" %}</p>
+
+  <!-- @@PLACEHOLDER@@ contact details come from content/settings.csv -->
+  <dl class="contact-list">
+    {%- for row in rows %}
+    {%- set value = settings[row[0]] %}
+    {%- if value %}
+    <div class="contact-row">
+      <dt>{% t row[1] %}</dt>
+      <dd>
+        {%- if row[0] == "email" and "@" in value -%}
+          <a href="mailto:{{ value | escape }}">{{ value | escape }}</a>
+        {%- elif row[0] == "phone" and value.startsWith("[") == false -%}
+          <a href="tel:{{ value | replace(' ', '') | replace('-', '') | escape }}">{{ value | escape }}</a>
+        {%- elif value.startsWith("http") -%}
+          <a href="{{ value | escape }}" target="_blank" rel="noopener">{{ value | replace('https://', '') | replace('http://', '') | escape }}</a>
+        {%- else -%}
+          {{ value | escape }}
+        {%- endif -%}
+      </dd>
+    </div>
+    {%- endif %}
+    {%- endfor %}
+  </dl>
+</main>

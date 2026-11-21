@@ -156,11 +156,23 @@ body {
   height: 40px;
 }
 
-/* ---------- Header cart ---------- */
-.cart-link {
+/* ---------- Header icons ---------- */
+.header-icon {
   position: relative;
   display: block;
-  line-height: 0;
+  width: 22px;
+  height: 22px;
+  color: #333831;
+}
+
+.header-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.header-icon:hover {
+  color: #86987f;
 }
 
 .cart-count {

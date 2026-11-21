@@ -38,10 +38,18 @@ const COLUMNS = {
 };
 const REQUIRED = ["name", "price", "code"];
 
-// Settings sheet: 項目 -> field name of the default it provides.
+// Settings sheet: 項目 -> field name.
+// The first two are product defaults; the rest are the shop's contact
+// details, shown on the contact page (blank ones are left out).
 const SETTINGS = {
   "納期（既定）": "leadTime",
   "お手入れ（既定）": "care",
+  "メールアドレス": "email",
+  "電話番号": "phone",
+  "受付時間": "hours",
+  "所在地": "address",
+  "Instagram": "instagram",
+  "YouTube": "youtube",
 };
 
 // Values in the 公開 column that hide a product.
@@ -93,7 +101,8 @@ function parsePrice(raw) {
   return /^\d+$/.test(digits) ? Number(digits) : null;
 }
 
-async function readDefaults(file, warnings) {
+// Every setting from the settings sheet, by field name.
+export async function readSettings(file, warnings = []) {
   const defaults = {};
   for (const { record } of (await readSheet(file)).rows) {
     const key = SETTING_KEYS[clean(record["項目"])];
@@ -106,7 +115,7 @@ async function readDefaults(file, warnings) {
 export async function buildProducts({ productsFile, settingsFile, images, outFile }) {
   const errors = [];
   const warnings = [];
-  const defaults = await readDefaults(settingsFile, warnings);
+  const defaults = await readSettings(settingsFile, warnings);
   const { headers, rows } = await readSheet(productsFile);
   const sheet = path.basename(productsFile);
 

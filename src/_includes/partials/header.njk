@@ -30,10 +30,12 @@
     </div>
 
     <div class="header-right">
-      <!-- @@PLACEHOLDER@@ account and cart icons -->
-      <span class="icon-placeholder" aria-label="account"></span>
-      <a class="cart-link" href="/cart.html" aria-label="{{ 'nav.cart' | t('en') }}">
-        <span class="icon-placeholder"></span>
+      <!-- @@PLACEHOLDER@@ account link target (account pages not built yet) -->
+      <a class="header-icon" href="#" aria-label="{{ 'nav.account' | t('en') }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      </a>
+      <a class="header-icon cart-link" href="/cart.html" aria-label="{{ 'nav.cart' | t('en') }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="cart-count" id="cartCount" hidden>0</span>
       </a>
     </div>
@@ -49,10 +51,10 @@
     <nav class="site-nav">
       <a href="/">{% t "nav.home" %}</a>
       <a href="/works.html">{% t "nav.works" %}</a>
-      <!-- @@PLACEHOLDER@@ link targets for About, Journal and Contact (pages not built yet) -->
+      <!-- @@PLACEHOLDER@@ link targets for About and Journal (pages not built yet) -->
       <a href="#">{% t "nav.about" %}</a>
       <a href="#">{% t "nav.journal" %}</a>
-      <a href="#">{% t "nav.contact" %}</a>
+      <a href="/contact.html">{% t "nav.contact" %}</a>
     </nav>
 
     <div class="menu-lang">

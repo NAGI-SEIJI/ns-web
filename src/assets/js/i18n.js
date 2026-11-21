@@ -12,6 +12,7 @@ export const STRINGS = {
   "page.works": { ja: "すべての作品", en: "All works" },
   "page.product": { ja: "作品", en: "Product" },
   "page.cart": { ja: "カート", en: "Cart" },
+  "page.contact": { ja: "お問い合わせ", en: "Contact" },
 
   // Header and footer
   "announcement": { ja: "お知らせ文（仮）", en: "Announcement text placeholder" },
@@ -21,6 +22,7 @@ export const STRINGS = {
   "nav.journal": { ja: "ジャーナル", en: "Journal" }, // articles and news together
   "nav.contact": { ja: "お問い合わせ", en: "Contact" },
   "nav.cart": { ja: "カート", en: "Cart" },
+  "nav.account": { ja: "アカウント", en: "Account" },
   "footer.text": { ja: "© フッター文（仮）", en: "© Footer text placeholder" },
   "footer.shipping": { ja: "配送・返品", en: "Shipping & Returns" },
   "footer.legal": { ja: "特定商取引法に基づく表記", en: "Legal Notice" },
@@ -52,6 +54,16 @@ export const STRINGS = {
   "cart.subtotal": { ja: "小計（税込）", en: "Subtotal (tax included)" },
   "cart.shippingNote": { ja: "送料はご購入手続きの際に計算されます。", en: "Shipping is calculated at checkout." },
   "cart.checkout": { ja: "ご購入手続きへ", en: "Checkout" },
+
+  // Contact page
+  "contact.title": { ja: "お問い合わせ", en: "Contact" },
+  "contact.intro": { ja: "[お問い合わせについての案内文]", en: "[Introduction to contacting the shop]" },
+  "contact.email": { ja: "メール", en: "Email" },
+  "contact.phone": { ja: "電話", en: "Phone" },
+  "contact.hours": { ja: "受付時間", en: "Hours" },
+  "contact.address": { ja: "所在地", en: "Address" },
+  "contact.instagram": { ja: "Instagram", en: "Instagram" },
+  "contact.youtube": { ja: "YouTube", en: "YouTube" },
 
   // Works page
   "works.eyebrow": { ja: "作品", en: "Works" },

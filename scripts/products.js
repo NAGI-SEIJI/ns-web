@@ -80,6 +80,7 @@ async function readSheet(file) {
     skip_empty_lines: true,
     relax_column_count: true,
     info: true,
+    raw: true,
   });
   return { headers, rows };
 }
@@ -128,11 +129,14 @@ export async function buildProducts({ productsFile, settingsFile, images, outFil
   const products = [];
   const seen = new Map();
 
-  for (const { record, info } of rows) {
+  for (const { record, info, raw } of rows) {
     const row = {};
     for (const [h, key] of Object.entries(COLUMN_KEYS)) row[key] = trim(record[h]);
     for (const key of ["code", "type", "visible"]) row[key] = clean(row[key]);
-    const at = `${sheet} line ${info.lines}`;
+    // The parser reports the line a row ends on; a cell with line breaks
+    // makes that later than where the row starts.
+    const line = info.lines - (raw.replace(/\n$/, "").match(/\n/g)?.length ?? 0);
+    const at = `${sheet} line ${line} (${row.code || row.name || "no code"})`;
 
     if (!row.name) errors.push(`${at}: 商品名 is empty`);
     const price = parsePrice(row.price);
@@ -142,7 +146,7 @@ export async function buildProducts({ productsFile, settingsFile, images, outFil
     } else if (seen.has(row.code)) {
       errors.push(`${at}: 商品コード "${row.code}" is already used on line ${seen.get(row.code)}`);
     } else {
-      seen.set(row.code, info.lines);
+      seen.set(row.code, line);
     }
 
     if (HIDDEN.has(row.visible.toLowerCase())) continue;

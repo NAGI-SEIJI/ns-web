@@ -9,6 +9,11 @@ html {
   font-size: 16px;
 }
 
+/* The hidden attribute always wins, even over display rules below. */
+[hidden] {
+  display: none !important;
+}
+
 body {
   font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
   font-weight: 300;

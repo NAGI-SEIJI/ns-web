@@ -1,0 +1,29 @@
+/* ---------- Works listing ---------- */
+.works {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 72px 48px 110px;
+}
+
+.works-header {
+  margin-bottom: 56px;
+}
+
+.works-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 2.35rem;
+  line-height: 1.25;
+}
+
+.works-empty p {
+  font-size: 0.92rem;
+  color: #4a4f47;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 960px) {
+  .works {
+    padding: 48px 24px 80px;
+  }
+}

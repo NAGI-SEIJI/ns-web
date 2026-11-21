@@ -1,0 +1,78 @@
+---
+layout: layouts/base.njk
+title: Product
+permalink: /product.html
+styles: [product.css]
+scripts: [pages/product.js]
+---
+<!-- Filled in by assets/js/pages/product.js from the product list. -->
+<main class="product" id="product" hidden>
+
+  <!-- Gallery -->
+  <section class="gallery">
+    <figure class="main-image" id="mainImage">
+      <button class="gallery-arrow arrow-prev" id="arrowPrev" type="button" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="gallery-arrow arrow-next" id="arrowNext" type="button" aria-label="Next image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <button class="enlarge-btn" id="enlargeBtn" type="button" aria-label="Enlarge image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="M15.5 15.5L21 21"/>
+          <path d="M10.5 7.5v6M7.5 10.5h6"/>
+        </svg>
+      </button>
+    </figure>
+
+    <div class="dots" id="dots" aria-label="Image position"></div>
+
+    <div class="thumbs-viewport">
+      <div class="thumbs-track" id="thumbsTrack"></div>
+    </div>
+  </section>
+
+  <!-- Info -->
+  <section class="info">
+    <p class="eyebrow" id="productEyebrow"></p>
+    <h1 class="product-title" id="productName"></h1>
+    <p class="price" id="productPrice"></p>
+    <p class="tax-note">Tax included.</p>
+
+    <button class="add-to-cart" type="button">Add to Cart</button>
+
+    <div class="meta" id="productMeta"></div>
+
+    <div class="description" id="productDescription"></div>
+
+    <div class="info-footer">
+      <p class="contact-line">Please feel free to contact us about this piece.</p>
+      <!-- @@PLACEHOLDER@@ contact link target -->
+      <a class="contact-link" href="#">&gt; Contact</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- Other products in the same collection -->
+<section class="related" id="related" hidden>
+  <p class="eyebrow">Collection</p>
+  <h2 class="related-title" id="relatedTitle"></h2>
+  <div class="card-grid" id="relatedGrid"></div>
+</section>
+
+<!-- Unknown or missing product code -->
+<main class="not-found" id="notFound" hidden>
+  <p>This piece could not be found.</p>
+  <a class="contact-link" href="/works.html">&gt; All works</a>
+</main>
+
+<!-- Fullscreen lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close fullscreen">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <img id="lightboxImage" src="" alt="">
+</div>

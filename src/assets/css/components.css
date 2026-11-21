@@ -25,6 +25,12 @@
   opacity: 1;
 }
 
+/* Cover: the photo fills the frame edge to edge, cropping what overflows.
+   For hand-picked feature photos (e.g. the home page), not product photos. */
+.frame.is-cover img {
+  object-fit: cover;
+}
+
 /* Solid box: filler for page photos (About, journal) not supplied yet. */
 .frame.is-placeholder-solid {
   background: #aebcb0;

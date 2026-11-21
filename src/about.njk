@@ -1,0 +1,39 @@
+---
+layout: layouts/base.njk
+permalink: /about.html
+styles: [about.css]
+eleventyComputed:
+  pageTitle:
+    ja: "{{ pages.about.title }}"
+    en: "{{ pages.about.titleEn }}"
+---
+{#- Text from content/pages/about.md (and about.en.md). The lead comes
+    first; each "## heading" becomes a numbered section with a photo slot,
+    alternating sides. -#}
+{%- macro body(page) %}
+  <div class="about-lead">{{ page.lead | safe }}</div>
+
+  <!-- @@PLACEHOLDER@@ main photo, not chosen yet (outlined box) -->
+  <div class="frame is-placeholder about-photo-wide"></div>
+
+  {%- for section in page.sections %}
+  <section class="about-section{% if loop.index is even %} is-reversed{% endif %}">
+    <div class="about-section-text">
+      <p class="about-number">{{ "0" if loop.index < 10 }}{{ loop.index }}</p>
+      {{ section | safe }}
+    </div>
+    <!-- @@PLACEHOLDER@@ section photo, not chosen yet (outlined box) -->
+    <div class="frame is-placeholder about-photo"></div>
+  </section>
+  {%- endfor %}
+{%- endmacro %}
+
+<main class="about">
+  <header class="about-header">
+    <p class="eyebrow">{% t "about.eyebrow" %}</p>
+    <h1 class="about-title"><span class="i18n" lang="ja">{{ pages.about.title | escape }}</span><span class="i18n" lang="en">{{ pages.about.titleEn | escape }}</span></h1>
+  </header>
+
+  <div class="i18n" lang="ja">{{ body(pages.about.ja) }}</div>
+  <div class="i18n" lang="en">{{ body(pages.about.en) }}</div>
+</main>

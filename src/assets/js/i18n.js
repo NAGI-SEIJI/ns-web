@@ -46,6 +46,9 @@ export const STRINGS = {
   "home.journalEyebrow": { ja: "ジャーナル", en: "Journal" },
   "home.journalTitle": { ja: "読みものとお知らせ", en: "Stories and news" },
 
+  // About page
+  "about.eyebrow": { ja: "凪青磁について", en: "About" },
+
   // Journal
   "journal.eyebrow": { ja: "ジャーナル", en: "Journal" },
   "journal.title": { ja: "読みものとお知らせ", en: "Stories and news" },

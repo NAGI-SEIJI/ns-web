@@ -4,6 +4,20 @@
     <span class="logo-ja">凪青磁</span>
     <span class="logo-en">NAGI SEIJI</span>
   </a>
+  {#- Contact details from content/settings.csv; blank ones are left out.
+      Web addresses become links. -#}
+  <!-- @@PLACEHOLDER@@ footer contact details come from content/settings.csv -->
+  <ul class="footer-contact">
+    {%- if settings.email %}
+    <li>{% if "@" in settings.email %}<a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>{% else %}{{ settings.email | escape }}{% endif %}</li>
+    {%- endif %}
+    {%- for item in [["instagram", "Instagram"], ["youtube", "YouTube"]] %}
+    {%- set value = settings[item[0]] %}
+    {%- if value %}
+    <li>{% if value.startsWith("http") %}<a href="{{ value | escape }}" target="_blank" rel="noopener">{{ item[1] }}</a>{% else %}{{ item[1] }}{% endif %}</li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
   <!-- @@PLACEHOLDER@@ footer link targets (pages not built; content comes from the client) -->
   <nav class="footer-links">
     <a href="#">{% t "footer.shipping" %}</a>

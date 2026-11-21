@@ -260,6 +260,25 @@ body {
   gap: 18px;
 }
 
+.footer-contact {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: #4a4f47;
+}
+
+.footer-contact a {
+  color: inherit;
+}
+
+.footer-contact a:hover {
+  color: #86987f;
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;

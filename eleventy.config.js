@@ -2,6 +2,7 @@ import { processImages } from "./scripts/images.js";
 import { buildProducts, readSettings } from "./scripts/products.js";
 import { lookup } from "./src/assets/js/i18n.js";
 import { readJournal, journalCategories } from "./scripts/journal.js";
+import { readPage } from "./scripts/pages.js";
 
 const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -31,6 +32,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("journal", () => readJournal("content/journal"));
   eleventyConfig.addFilter("journalCategories", journalCategories);
   eleventyConfig.addFilter("head", (list, n) => list.slice(0, n));
+
+  // Text pages from content/pages/.
+  eleventyConfig.addGlobalData("pages", async () => ({
+    about: await readPage("content/pages", "about"),
+  }));
 
   // {% t "key" %}: the text in both languages; CSS shows the selected one.
   eleventyConfig.addShortcode("t", (key) => {

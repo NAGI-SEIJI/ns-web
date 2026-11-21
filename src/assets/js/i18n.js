@@ -28,6 +28,21 @@ export const STRINGS = {
   "footer.legal": { ja: "特定商取引法に基づく表記", en: "Legal Notice" },
   "footer.privacy": { ja: "プライバシーポリシー", en: "Privacy Policy" },
 
+  // Home page (tagline and about text are draft copy for the client to confirm)
+  "home.tagline": { ja: "風のやんだ水面のように、静かな青を。", en: "Quiet celadon, like water when the wind has stilled." },
+  "home.lead": {
+    ja: "凪青磁は、深い釉の色と端正なかたちをそなえた青磁を選び、お届けしています。眺めて愉しみ、日々の暮らしにも寄り添う器を。",
+    en: "Nagi Seiji selects celadon of deep glaze and refined form: pieces to admire, and to live with every day.",
+  },
+  "home.worksEyebrow": { ja: "作品", en: "Works" },
+  "home.worksTitle": { ja: "おすすめの作品", en: "Featured works" },
+  "home.aboutEyebrow": { ja: "凪青磁について", en: "About" },
+  "home.aboutText": {
+    ja: "「凪」は、風がおさまり、水面が静まりかえるひととき。その穏やかさを名に込めて、青磁の器を一点ずつ選んでいます。",
+    en: "“Nagi” is the moment the wind dies down and the water falls still. We chose the name for that calm, and select each celadon piece with it in mind.",
+  },
+  "home.aboutLink": { ja: "> 凪青磁について", en: "> About Nagi Seiji" },
+
   // Product page
   "product.taxIncluded": { ja: "税込", en: "Tax included." },
   "product.addToCart": { ja: "カートに入れる", en: "Add to Cart" },

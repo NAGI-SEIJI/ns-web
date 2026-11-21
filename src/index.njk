@@ -1,5 +1,39 @@
 ---
 layout: layouts/base.njk
 titleKey: page.home
+styles: [home.css]
+scripts: [pages/home.js]
 ---
-<main></main>
+<main class="home">
+
+  <!-- Opening image and tagline -->
+  <section class="home-hero">
+    <!-- @@PLACEHOLDER@@ main photo, not chosen yet (outlined box) -->
+    <div class="frame is-placeholder home-hero-image"></div>
+    <!-- @@PLACEHOLDER@@ tagline: draft copy, to be confirmed by the client -->
+    <h1 class="home-tagline">{% t "home.tagline" %}</h1>
+    <p class="home-lead">{% t "home.lead" %}</p>
+  </section>
+
+  <!-- Featured works: the first six products in content/products.csv -->
+  <section class="home-section">
+    <header class="home-section-header">
+      <div>
+        <p class="eyebrow">{% t "home.worksEyebrow" %}</p>
+        <h2 class="home-section-title">{% t "home.worksTitle" %}</h2>
+      </div>
+      <a class="contact-link" href="/works.html">{% t "works.allLink" %}</a>
+    </header>
+    <div class="card-grid" id="homeWorks"></div>
+  </section>
+
+  <!-- About teaser -->
+  <section class="home-section home-about">
+    <p class="eyebrow">{% t "home.aboutEyebrow" %}</p>
+    <!-- @@PLACEHOLDER@@ about teaser: draft copy, to be confirmed by the client -->
+    <p class="home-about-text">{% t "home.aboutText" %}</p>
+    <!-- @@PLACEHOLDER@@ link target (about page not built yet) -->
+    <a class="contact-link" href="#">{% t "home.aboutLink" %}</a>
+  </section>
+
+</main>

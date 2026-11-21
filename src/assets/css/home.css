@@ -84,4 +84,11 @@
   .home-section {
     margin-top: 80px;
   }
+
+  /* Heading and its link don't fit side by side on phones: stack them. */
+  .home-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
 }

@@ -47,6 +47,8 @@ export function setLang(lang) {
   applyTitle();
   applyPlaceholders();
   updateToggle();
+  // For text that scripts build themselves (e.g. dropdown options).
+  document.dispatchEvent(new CustomEvent("langchange"));
 }
 
 document.querySelectorAll("[data-set-lang]").forEach((button) => {

@@ -3,3 +3,6 @@ _site/
 ref/
 .claude/
 .cache/
+firestore-debug.log
+*-debug.log
+.firebase/

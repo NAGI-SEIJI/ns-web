@@ -1,0 +1,159 @@
+---
+layout: layouts/base.njk
+titleKey: page.register
+permalink: /register.html
+styles: [member.css]
+scripts: [pages/register.js]
+---
+{#- Member registration. See assets/js/pages/register.js and members.js.
+    Address fields switch between the Japanese and international layout
+    with the country (labels marked jp-only / intl-only). -#}
+{%- macro label(key, optional = false) -%}
+  <span class="field-label">{% t key %}{% if optional %} <span class="field-optional">{% t "member.optional" %}</span>{% endif %}</span>
+{%- endmacro -%}
+{%- macro error(id) -%}
+  <p class="field-error" id="err-{{ id }}" aria-live="polite"></p>
+{%- endmacro -%}
+
+<main class="member">
+  <h1 class="member-title">{% t "member.registerTitle" %}</h1>
+
+  <p class="member-notice" id="notConfigured" hidden>{% t "member.error.notConfigured" %}</p>
+
+  <form class="member-form" id="registerForm" novalidate>
+    <p class="member-lead">{% t "member.registerLead" %}</p>
+
+    <fieldset>
+      <legend>{% t "member.section.account" %}</legend>
+      <label class="field">
+        {{ label("member.email") }}
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        {{ error("email") }}
+      </label>
+      <label class="field">
+        {{ label("member.password") }}
+        <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8">
+        <span class="field-hint">{% t "member.passwordHint" %}</span>
+        {{ error("password") }}
+      </label>
+      <label class="field">
+        {{ label("member.passwordConfirm") }}
+        <input id="passwordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" required>
+        {{ error("passwordConfirm") }}
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>{% t "member.section.name" %}</legend>
+      <div class="field-row">
+        <label class="field">
+          {{ label("member.familyName") }}
+          <input id="familyName" name="familyName" autocomplete="family-name" required maxlength="50">
+          {{ error("familyName") }}
+        </label>
+        <label class="field">
+          {{ label("member.givenName") }}
+          <input id="givenName" name="givenName" autocomplete="given-name" required maxlength="50">
+          {{ error("givenName") }}
+        </label>
+      </div>
+      <div class="field-row jp-only">
+        <label class="field">
+          {{ label("member.familyKana", true) }}
+          <input id="familyKana" name="familyKana" maxlength="50">
+        </label>
+        <label class="field">
+          {{ label("member.givenKana", true) }}
+          <input id="givenKana" name="givenKana" maxlength="50">
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{% t "member.section.address" %}</legend>
+      <label class="field">
+        {{ label("member.country") }}
+        <select id="country" name="country" autocomplete="country"></select>
+      </label>
+
+      {#- Put in order by register.js: Japanese order, or international order. -#}
+      <div class="address-fields" id="addressFields">
+        <label class="field" data-field="postalCode">
+          <span class="field-label">
+            <span class="jp-only">{% t "member.postalJp" %}</span>
+            <span class="intl-only">{% t "member.postalIntl" %} <span class="field-optional">{% t "member.optional" %}</span></span>
+          </span>
+          <input id="postalCode" name="postalCode" autocomplete="postal-code" maxlength="20"
+            data-placeholder-ja="{{ 'member.postalExample' | t('ja') }}" data-placeholder-en="{{ 'member.postalExample' | t('en') }}">
+          <span class="field-hint jp-only">{% t "member.postalHint" %}</span>
+          {{ error("postalCode") }}
+        </label>
+
+        <label class="field" data-field="region">
+          <span class="field-label">
+            <span class="jp-only">{% t "member.regionJp" %}</span>
+            <span class="intl-only">{% t "member.regionIntl" %} <span class="field-optional">{% t "member.optional" %}</span></span>
+          </span>
+          <select id="regionSelect" class="jp-only" autocomplete="address-level1"></select>
+          <input id="regionText" class="intl-only" autocomplete="address-level1" maxlength="100">
+          {{ error("region") }}
+        </label>
+
+        <label class="field" data-field="city">
+          <span class="field-label">
+            <span class="jp-only">{% t "member.cityJp" %}</span>
+            <span class="intl-only">{% t "member.cityIntl" %}</span>
+          </span>
+          <input id="city" name="city" autocomplete="address-level2" required maxlength="100">
+          {{ error("city") }}
+        </label>
+
+        <label class="field" data-field="line1">
+          <span class="field-label">
+            <span class="jp-only">{% t "member.line1Jp" %}</span>
+            <span class="intl-only">{% t "member.line1Intl" %}</span>
+          </span>
+          <input id="line1" name="line1" autocomplete="address-line1" required maxlength="200">
+          {{ error("line1") }}
+        </label>
+
+        <label class="field" data-field="line2">
+          <span class="field-label">
+            <span class="jp-only">{% t "member.line2Jp" %}</span>
+            <span class="intl-only">{% t "member.line2Intl" %}</span>
+            <span class="field-optional">{% t "member.optional" %}</span>
+          </span>
+          <input id="line2" name="line2" autocomplete="address-line2" maxlength="200">
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{% t "member.section.contact" %}</legend>
+      <label class="field">
+        {{ label("member.phone") }}
+        <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="24"
+          data-placeholder-ja="{{ 'member.phoneExample' | t('ja') }}" data-placeholder-en="{{ 'member.phoneExample' | t('en') }}">
+        {{ error("phone") }}
+      </label>
+    </fieldset>
+
+    <label class="field-check">
+      <input id="agree" type="checkbox" required>
+      <span>{% t "member.agreeBefore" %}<a href="/privacy.html" target="_blank" rel="noopener">{% t "member.agreeLink" %}</a>{% t "member.agreeAfter" %}</span>
+    </label>
+    {{ error("agree") }}
+
+    <p class="form-error" id="formError" aria-live="assertive"></p>
+
+    <button class="add-to-cart" id="registerSubmit" type="submit">{% t "member.registerSubmit" %}</button>
+
+    <!-- @@PLACEHOLDER@@ login page not built yet -->
+    <a class="contact-link member-alt" href="/login.html">{% t "member.toLogin" %}</a>
+  </form>
+
+  <div class="member-done" id="registerDone" hidden>
+    <h2 class="member-done-title">{% t "member.doneTitle" %}</h2>
+    <p>{% t "member.doneBefore" %}<strong id="doneEmail"></strong>{% t "member.doneAfter" %}</p>
+  </div>
+</main>

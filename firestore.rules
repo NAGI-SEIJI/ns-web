@@ -1,0 +1,83 @@
+rules_version = '2';
+
+// Security rules for the database (Cloud Firestore).
+//
+// Paste this whole file into the Firebase console: Firestore Database,
+// then the Rules tab, then Publish. Firebase enforces these on every read
+// and write; nothing in the website's own code can get around them.
+//
+// The only data is the members collection: one document per member, named
+// after their account ID, holding name, address and phone (see
+// src/assets/js/members.js and address.js). Email and password live in
+// Firebase Authentication, not here.
+//
+// Loosening these rules would expose every member's name, address and
+// phone number. Keep them as they are.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /members/{memberId} {
+
+      // The signed-in member, and only for their own document.
+      function isOwner() {
+        return request.auth != null && request.auth.uid == memberId;
+      }
+
+      // Their email address has been confirmed (the link in the email).
+      function isConfirmed() {
+        return request.auth.token.email_verified == true;
+      }
+
+      function text(value, min, max) {
+        return value is string && value.size() >= min && value.size() <= max;
+      }
+
+      // Exactly the expected fields, each of the right type and length.
+      function isValidMember(data) {
+        return data.keys().hasOnly([
+            'familyName', 'givenName', 'familyKana', 'givenKana',
+            'country', 'postalCode', 'region', 'city', 'line1', 'line2',
+            'phone', 'createdAt', 'updatedAt'])
+          && data.keys().hasAll([
+            'familyName', 'givenName', 'familyKana', 'givenKana',
+            'country', 'postalCode', 'region', 'city', 'line1', 'line2',
+            'phone', 'createdAt', 'updatedAt'])
+          && text(data.familyName, 1, 50)
+          && text(data.givenName, 1, 50)
+          && text(data.familyKana, 0, 50)
+          && text(data.givenKana, 0, 50)
+          && data.country is string && data.country.matches('^[A-Z]{2}$')
+          && text(data.postalCode, 0, 20)
+          && text(data.region, 0, 100)
+          && text(data.city, 1, 100)
+          && text(data.line1, 1, 200)
+          && text(data.line2, 0, 200)
+          && data.phone is string && data.phone.matches('^[0-9+() -]{6,24}$')
+          && data.createdAt is timestamp
+          && data.updatedAt == request.time
+          // Japanese addresses: postal code as 123-4567 and a prefecture.
+          && (data.country != 'JP'
+              || (data.postalCode.matches('^[0-9]{3}-[0-9]{4}$') && data.region.size() > 0));
+      }
+
+      // Registration: a new member saves their details straight away,
+      // before confirming their email.
+      allow create: if isOwner()
+        && isValidMember(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+
+      // Reading and changing details needs a confirmed email.
+      allow read: if isOwner() && isConfirmed();
+      allow update: if isOwner() && isConfirmed()
+        && isValidMember(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner() && isConfirmed();
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

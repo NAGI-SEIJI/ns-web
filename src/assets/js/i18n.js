@@ -14,6 +14,7 @@ export const STRINGS = {
   "page.cart": { ja: "カート", en: "Cart" },
   "page.contact": { ja: "お問い合わせ", en: "Contact" },
   "page.journal": { ja: "ジャーナル", en: "Journal" },
+  "page.register": { ja: "会員登録", en: "Create an account" },
 
   // Header and footer
   "announcement": { ja: "お知らせ文（仮）", en: "Announcement text placeholder" },
@@ -93,6 +94,68 @@ export const STRINGS = {
   "contact.instagram": { ja: "Instagram", en: "Instagram" },
   "contact.youtube": { ja: "YouTube", en: "YouTube" },
 
+  // Member registration
+  "member.registerTitle": { ja: "会員登録", en: "Create an account" },
+  "member.registerLead": {
+    ja: "以下の項目をご入力ください。ご登録のメールアドレスに確認メールをお送りします。",
+    en: "Fill in the form below. We'll send a confirmation email to the address you enter.",
+  },
+  "member.section.account": { ja: "アカウント", en: "Account" },
+  "member.section.name": { ja: "お名前", en: "Name" },
+  "member.section.address": { ja: "ご住所", en: "Address" },
+  "member.section.contact": { ja: "連絡先", en: "Contact" },
+  "member.optional": { ja: "任意", en: "Optional" },
+  "member.email": { ja: "メールアドレス", en: "Email" },
+  "member.password": { ja: "パスワード", en: "Password" },
+  "member.passwordHint": { ja: "8文字以上", en: "At least 8 characters" },
+  "member.passwordConfirm": { ja: "パスワード（確認）", en: "Confirm password" },
+  "member.familyName": { ja: "姓", en: "Family name" },
+  "member.givenName": { ja: "名", en: "Given name" },
+  "member.familyKana": { ja: "セイ（フリガナ）", en: "Family name (furigana)" },
+  "member.givenKana": { ja: "メイ（フリガナ）", en: "Given name (furigana)" },
+  "member.country": { ja: "国・地域", en: "Country / Region" },
+  "member.postalJp": { ja: "郵便番号", en: "Postal code" },
+  "member.postalIntl": { ja: "郵便番号", en: "Postal / ZIP code" },
+  "member.postalExample": { ja: "例：100-0001", en: "e.g. 100-0001" },
+  "member.postalHint": { ja: "入力すると都道府県と市区町村が自動で入ります", en: "Fills in the prefecture and city for you" },
+  "member.regionJp": { ja: "都道府県", en: "Prefecture" },
+  "member.regionIntl": { ja: "州・県・地域", en: "State / Province / Region" },
+  "member.cityJp": { ja: "市区町村", en: "City / Ward" },
+  "member.cityIntl": { ja: "市町村", en: "City / Town" },
+  "member.line1Jp": { ja: "町名・番地", en: "Street and number" },
+  "member.line1Intl": { ja: "住所1", en: "Address line 1" },
+  "member.line2Jp": { ja: "建物名・部屋番号", en: "Building and room" },
+  "member.line2Intl": { ja: "住所2", en: "Address line 2" },
+  "member.phone": { ja: "電話番号", en: "Phone" },
+  "member.phoneExample": { ja: "例：03-1234-5678", en: "e.g. +81 3-1234-5678" },
+  "member.agreeBefore": { ja: "", en: "I agree to the " },
+  "member.agreeLink": { ja: "プライバシーポリシー", en: "Privacy Policy" },
+  "member.agreeAfter": { ja: "に同意します", en: "" },
+  "member.registerSubmit": { ja: "登録する", en: "Create account" },
+  "member.sending": { ja: "送信中…", en: "Sending…" },
+  "member.toLogin": { ja: "> すでに会員の方はこちら", en: "> Already a member? Log in" },
+  "member.doneTitle": { ja: "確認メールを送信しました", en: "Check your email" },
+  "member.doneBefore": { ja: "", en: "We've sent a confirmation email to " },
+  "member.doneAfter": {
+    ja: " 宛に確認メールを送信しました。メール内のリンクを開いて、登録を完了してください。",
+    en: ". Open the link in it to finish creating your account.",
+  },
+  "member.error.required": { ja: "入力してください。", en: "Required." },
+  "member.error.emailFormat": { ja: "メールアドレスの形式をご確認ください。", en: "Check the email address." },
+  "member.error.passwordShort": { ja: "8文字以上で入力してください。", en: "Use at least 8 characters." },
+  "member.error.passwordMismatch": { ja: "パスワードが一致しません。", en: "The passwords don't match." },
+  "member.error.postal": { ja: "7桁の郵便番号を入力してください。", en: "Enter a 7-digit postal code." },
+  "member.error.phone": { ja: "電話番号をご確認ください。", en: "Check the phone number." },
+  "member.error.agree": { ja: "プライバシーポリシーへの同意が必要です。", en: "Please agree to the Privacy Policy." },
+  "member.error.check": { ja: "入力内容をご確認ください。", en: "Please check the highlighted fields." },
+  "member.error.notConfigured": { ja: "会員機能は現在準備中です。", en: "Member accounts are not available yet." },
+  "member.error.emailInUse": { ja: "このメールアドレスは既に登録されています。", en: "This email address is already registered." },
+  "member.error.invalidEmail": { ja: "メールアドレスの形式をご確認ください。", en: "Check the email address." },
+  "member.error.weakPassword": { ja: "より複雑なパスワードを設定してください。", en: "Please choose a stronger password." },
+  "member.error.tooMany": { ja: "しばらく時間をおいてから、再度お試しください。", en: "Too many attempts. Please wait and try again." },
+  "member.error.network": { ja: "通信エラーが発生しました。接続をご確認ください。", en: "Network error. Please check your connection." },
+  "member.error.general": { ja: "登録できませんでした。時間をおいて再度お試しください。", en: "Something went wrong. Please try again later." },
+
   // Works page
   "works.eyebrow": { ja: "作品", en: "Works" },
   "works.title": { ja: "すべての作品", en: "All works" },
@@ -107,7 +170,7 @@ export const LANGS = ["ja", "en"];
 export function lookup(key) {
   const entry = STRINGS[key];
   if (!entry) throw new Error(`Unknown text key "${key}" (add it to assets/js/i18n.js)`);
-  return { ja: entry.ja, en: entry.en || entry.ja };
+  return { ja: entry.ja, en: entry.en ?? entry.ja }; // "" is a real (empty) translation
 }
 
 // ---------- Browser helpers ----------

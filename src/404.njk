@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+titleKey: page.notFound
+permalink: /404.html
+styles: [journal.css]
+---
+{#- Shown by GitHub Pages for any address on the site that doesn't exist.
+    All links here are absolute, so it works at any depth of address. -#}
+<main class="journal-entry not-found-page">
+  <p class="eyebrow">404</p>
+  <h1 class="journal-entry-title">{% t "notFound.title" %}</h1>
+  <p class="not-found-text">{% t "notFound.text" %}</p>
+  <p><a class="contact-link" href="/">{% t "notFound.home" %}</a></p>
+  <p><a class="contact-link" href="/works.html">{% t "works.allLink" %}</a></p>
+</main>

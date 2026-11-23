@@ -161,6 +161,21 @@
   margin: 1em 0;
 }
 
+/* ---------- 404 ---------- */
+.not-found-page .eyebrow {
+  margin-bottom: 12px;
+}
+
+.not-found-text {
+  font-size: 1rem;
+  color: #4a4f47;
+  margin: 20px 0 32px;
+}
+
+.not-found-page p + p {
+  margin-top: 10px;
+}
+
 .journal-entry-back {
   display: inline-block;
   margin-top: 40px;

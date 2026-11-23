@@ -17,6 +17,15 @@ export const STRINGS = {
   "page.register": { ja: "会員登録", en: "Create an account" },
   "page.login": { ja: "ログイン", en: "Log in" },
   "page.account": { ja: "マイページ", en: "My account" },
+  "page.notFound": { ja: "ページが見つかりません", en: "Page not found" },
+
+  // 404 page
+  "notFound.title": { ja: "ページが見つかりません", en: "Page not found" },
+  "notFound.text": {
+    ja: "お探しのページは移動または削除されたか、アドレスが間違っている可能性があります。",
+    en: "The page you're looking for may have moved or been removed, or the address may be mistyped.",
+  },
+  "notFound.home": { ja: "> トップページへ", en: "> Back to the home page" },
 
   // Header and footer
   "announcement": { ja: "お知らせ文（仮）", en: "Announcement text placeholder" },

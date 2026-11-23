@@ -144,7 +144,7 @@
 | 説明 | | 商品説明。空行で段落が分かれます |
 | 納期 | | 空欄の場合は既定の文言 |
 | お手入れ | | 空欄の場合は既定の文言 |
-| 公開 | | 空欄で表示。「非公開」「no」「0」「×」で、行を消さずに非表示 |
+| 公開 | | 空欄で表示。「非公開」「非表示」「いいえ」「no」「false」「0」「×」「x」のいずれかで、行を消さずに非表示（英字は大文字・小文字を区別しません） |
 | 商品名（英語） | | 英語の商品名。空欄の場合は日本語 |
 | 説明（英語） | | 英語の商品説明。空欄の場合は日本語 |
 
@@ -219,6 +219,24 @@
 **データ**
 - メールアドレスとパスワードは Firebase Authentication が管理します。パスワードは復元できない形でのみ保存され、誰も読むことはできません。
 - 氏名、フリガナ、住所、電話番号はデータベース（Cloud Firestore）に、会員ごとに1件、会員のアカウント ID を名前として保存されます。住所は国を問わず同じ項目で保存します（国、郵便番号、都道府県・州、市区町村、住所1、住所2）。
+
+会員の情報（`members` コレクション、1件 = 1会員）の項目は次のとおりです。セキュリティルールは、この13項目ちょうどであること、および各項目の条件を確認します。
+
+| 項目 | 内容 | 条件 |
+|---|---|---|
+| `familyName` | 姓 | 1〜50文字 |
+| `givenName` | 名 | 1〜50文字 |
+| `familyKana` | セイ（フリガナ） | 0〜50文字（日本以外の住所では空） |
+| `givenKana` | メイ（フリガナ） | 0〜50文字（日本以外の住所では空） |
+| `country` | 国 | 英大文字2文字の国コード（例：`JP`） |
+| `postalCode` | 郵便番号 | 0〜20文字。日本は `123-4567` の形式 |
+| `region` | 都道府県・州・地域 | 0〜100文字。日本は必須 |
+| `city` | 市区町村 | 1〜100文字 |
+| `line1` | 町名・番地／住所1 | 1〜200文字 |
+| `line2` | 建物名・部屋番号／住所2 | 0〜200文字 |
+| `phone` | 電話番号 | 数字・`+`・`(`・`)`・`-`・空白のみ、6〜24文字 |
+| `createdAt` | 登録日時 | 登録時にサーバーが設定。以後変更不可 |
+| `updatedAt` | 更新日時 | 保存のたびにサーバーが設定 |
 
 **セキュリティルール**（`firestore.rules`）
 - 会員が読み書きできるのは、本人の情報のみです。
@@ -654,7 +672,7 @@ One row per product. Row order is the order on the site.
 | 説明 | | Description. Blank lines start new paragraphs |
 | 納期 | | Lead time; blank uses the shop-wide default |
 | お手入れ | | Care; blank uses the shop-wide default |
-| 公開 | | Blank shows the product. `非公開`, `no`, `0` or `×` hides it without deleting the row |
+| 公開 | | Blank shows the product. Any of `非公開`, `非表示`, `いいえ`, `no`, `false`, `0`, `×` or `x` hides it without deleting the row (letters in any case) |
 | 商品名（英語） | | English name; blank uses the Japanese |
 | 説明（英語） | | English description; blank uses the Japanese |
 
@@ -729,6 +747,24 @@ One row per product. Row order is the order on the site.
 **Data**
 - Email and password are held by Firebase Authentication. Passwords are stored only in hashed form; nobody can read them.
 - Name, furigana, address and phone are held in the database (Cloud Firestore), one record per member, named after their account ID. Addresses use the same fields for every country: country, postal code, region, city, address line 1, address line 2.
+
+Each member record (`members` collection, one per member) has exactly these 13 fields; the security rules check the list and each field's limits.
+
+| Field | Holds | Limits |
+|---|---|---|
+| `familyName` | Family name | 1–50 characters |
+| `givenName` | Given name | 1–50 characters |
+| `familyKana` | Family name furigana | 0–50 characters (empty outside Japan) |
+| `givenKana` | Given name furigana | 0–50 characters (empty outside Japan) |
+| `country` | Country | Two-letter upper-case country code (e.g. `JP`) |
+| `postalCode` | Postal code | 0–20 characters; Japan: `123-4567` |
+| `region` | Prefecture / state / region | 0–100 characters; required for Japan |
+| `city` | City | 1–100 characters |
+| `line1` | Street and number / address line 1 | 1–200 characters |
+| `line2` | Building and room / address line 2 | 0–200 characters |
+| `phone` | Phone | 6–24 characters: digits, `+`, `(`, `)`, `-` and spaces |
+| `createdAt` | Registered | Set by the server at registration; cannot change |
+| `updatedAt` | Last saved | Set by the server on every save |
 
 **Security rules** (`firestore.rules`)
 - A member can only ever read or change their own record.

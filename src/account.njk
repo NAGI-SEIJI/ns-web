@@ -27,6 +27,12 @@ scripts: [pages/account.js]
     </div>
   </section>
 
+  <!-- Details could not be loaded -->
+  <section class="member-panel" id="accountFailed" hidden>
+    <p class="form-error" id="accountFailedText" aria-live="assertive"></p>
+    <a class="contact-link" href="/account.html">{% t "member.retry" %}</a>
+  </section>
+
   <!-- Confirmed: the member's details -->
   <form class="member-form" id="accountForm" novalidate hidden>
     <p class="member-signed-in">

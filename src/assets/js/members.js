@@ -102,6 +102,17 @@ export async function refreshMember() {
   return auth.currentUser;
 }
 
+// The database rules read "email confirmed" from the member's login token,
+// not from the account info the page sees. Firebase refreshes the account
+// info when a page loads, but keeps using a token issued before the email
+// was confirmed (tokens last up to an hour). This fetches a fresh token
+// when the two disagree, so a just-confirmed member is let in straight away.
+export async function syncConfirmed(user) {
+  if (!user?.emailVerified) return;
+  const { claims } = await user.getIdTokenResult();
+  if (claims.email_verified !== true) await user.getIdToken(true);
+}
+
 // ---------- The member's details ----------
 
 // The saved details, or null if there are none (e.g. registration was

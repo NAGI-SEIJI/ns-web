@@ -7,7 +7,7 @@
 import { firebaseReady } from "../firebase.js";
 import {
   onMemberChange, refreshMember, resendConfirmation, logOut,
-  loadProfile, saveProfile, errorKey,
+  syncConfirmed, loadProfile, saveProfile, errorKey,
 } from "../members.js";
 import { initProfileForm, controlFor } from "../profile-form.js";
 import { BASE } from "../config.js";
@@ -20,10 +20,13 @@ const profileForm = initProfileForm(form);
 let member = null; // the signed-in user
 let hasProfile = false; // whether their details are saved yet
 
+// "loading", "unconfirmed", "confirmed", or "failed" (details could not be
+// loaded: an error message, no form, so nothing blank can be saved).
 function show(state) {
   $("accountLoading").hidden = state !== "loading";
   $("accountUnconfirmed").hidden = state !== "unconfirmed";
   form.hidden = state !== "confirmed";
+  $("accountFailed").hidden = state !== "failed";
   $("logOut").hidden = state === "loading";
 }
 
@@ -33,7 +36,9 @@ function say(prefix, { error = null, message = null } = {}) {
 }
 
 async function showConfirmed() {
+  show("loading");
   try {
+    await syncConfirmed(member);
     const profile = await loadProfile(member.uid);
     hasProfile = Boolean(profile);
     $("missingProfile").hidden = hasProfile;
@@ -41,8 +46,8 @@ async function showConfirmed() {
     show("confirmed");
   } catch (err) {
     console.error(err);
-    show("confirmed");
-    say("form", { error: errorKey(err) });
+    $("accountFailedText").replaceChildren(t(errorKey(err)));
+    show("failed");
   }
 }
 

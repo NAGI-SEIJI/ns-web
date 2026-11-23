@@ -170,6 +170,7 @@ export const STRINGS = {
   "member.save": { ja: "保存する", en: "Save changes" },
   "member.saved": { ja: "保存しました。", en: "Saved." },
   "member.logout": { ja: "ログアウト", en: "Log out" },
+  "member.retry": { ja: "> 再読み込み", en: "> Try again" },
 
   "member.error.required": { ja: "入力してください。", en: "Required." },
   "member.error.emailFormat": { ja: "メールアドレスの形式をご確認ください。", en: "Check the email address." },

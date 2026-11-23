@@ -7,9 +7,10 @@
 import { firebaseReady } from "../firebase.js";
 import {
   onMemberChange, refreshMember, resendConfirmation, logOut,
-  syncConfirmed, loadProfile, saveProfile, errorKey,
+  syncConfirmed, loadProfile, saveProfile, changeEmail, changePassword,
+  errorKey, MIN_PASSWORD,
 } from "../members.js";
-import { initProfileForm, controlFor } from "../profile-form.js";
+import { initProfileForm, controlFor, showError } from "../profile-form.js";
 import { BASE } from "../config.js";
 import { t } from "../i18n.js";
 
@@ -26,6 +27,7 @@ function show(state) {
   $("accountLoading").hidden = state !== "loading";
   $("accountUnconfirmed").hidden = state !== "unconfirmed";
   form.hidden = state !== "confirmed";
+  $("accountCredentials").hidden = state !== "confirmed";
   $("accountFailed").hidden = state !== "failed";
   $("logOut").hidden = state === "loading";
 }
@@ -111,6 +113,63 @@ form.addEventListener("submit", async (e) => {
   } finally {
     button.disabled = false;
   }
+});
+
+// ---------- Changing email or password ----------
+
+// Runs a credentials form: checks fields, calls `action`, shows the result.
+function credentialsForm({ id, checks, action, done }) {
+  $(`${id}Form`).addEventListener("submit", async (e) => {
+    e.preventDefault();
+    say(id);
+    const problems = checks().filter(([field, key]) => showError(field, key));
+    if (problems.length) {
+      $(problems[0][0]).focus();
+      return;
+    }
+    const button = $(`${id}Submit`);
+    button.disabled = true;
+    try {
+      await action();
+      $(`${id}Form`).reset();
+      say(id, { message: done });
+    } catch (err) {
+      console.error(err);
+      say(id, { error: errorKey(err) });
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+const emailLike = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+credentialsForm({
+  id: "email",
+  checks: () => {
+    const email = $("newEmail").value.trim();
+    return [
+      ["newEmail", !email ? "member.error.required" : !emailLike(email) ? "member.error.emailFormat"
+        : email.toLowerCase() === member.email.toLowerCase() ? "member.error.sameEmail" : null],
+      ["emailCurrentPassword", $("emailCurrentPassword").value ? null : "member.error.required"],
+    ];
+  },
+  action: () => changeEmail($("emailCurrentPassword").value, $("newEmail").value.trim()),
+  done: "member.emailChangeSent",
+});
+
+credentialsForm({
+  id: "password",
+  checks: () => {
+    const next = $("newPassword").value;
+    return [
+      ["currentPassword", $("currentPassword").value ? null : "member.error.required"],
+      ["newPassword", !next ? "member.error.required" : next.length < MIN_PASSWORD ? "member.error.passwordShort" : null],
+      ["newPasswordConfirm", $("newPasswordConfirm").value !== next ? "member.error.passwordMismatch" : null],
+    ];
+  },
+  action: () => changePassword($("currentPassword").value, $("newPassword").value),
+  done: "member.passwordChanged",
 });
 
 // ---------- Log out ----------

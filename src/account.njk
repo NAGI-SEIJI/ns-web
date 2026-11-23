@@ -49,5 +49,50 @@ scripts: [pages/account.js]
     <button class="add-to-cart" id="accountSave" type="submit">{% t "member.save" %}</button>
   </form>
 
+  <!-- Confirmed: change email or password -->
+  <section class="member-credentials" id="accountCredentials" hidden>
+    <h2 class="member-section-title">{% t "member.section.login" %}</h2>
+
+    <form class="member-form" id="emailForm" novalidate>
+      <h3 class="member-subtitle">{% t "member.changeEmail" %}</h3>
+      <label class="field">
+        <span class="field-label">{% t "member.newEmail" %}</span>
+        <input id="newEmail" type="email" autocomplete="email" required>
+        <p class="field-error" id="err-newEmail" aria-live="polite"></p>
+      </label>
+      <label class="field">
+        <span class="field-label">{% t "member.currentPassword" %}</span>
+        <input id="emailCurrentPassword" type="password" autocomplete="current-password" required>
+        <p class="field-error" id="err-emailCurrentPassword" aria-live="polite"></p>
+      </label>
+      <p class="form-error" id="emailError" aria-live="assertive"></p>
+      <p class="form-message" id="emailMessage" aria-live="polite"></p>
+      <button class="button-secondary" id="emailSubmit" type="submit">{% t "member.changeEmailSubmit" %}</button>
+    </form>
+
+    <form class="member-form" id="passwordForm" novalidate>
+      <h3 class="member-subtitle">{% t "member.changePassword" %}</h3>
+      <label class="field">
+        <span class="field-label">{% t "member.currentPassword" %}</span>
+        <input id="currentPassword" type="password" autocomplete="current-password" required>
+        <p class="field-error" id="err-currentPassword" aria-live="polite"></p>
+      </label>
+      <label class="field">
+        <span class="field-label">{% t "member.newPassword" %}</span>
+        <input id="newPassword" type="password" autocomplete="new-password" required minlength="8">
+        <span class="field-hint">{% t "member.passwordHint" %}</span>
+        <p class="field-error" id="err-newPassword" aria-live="polite"></p>
+      </label>
+      <label class="field">
+        <span class="field-label">{% t "member.newPasswordConfirm" %}</span>
+        <input id="newPasswordConfirm" type="password" autocomplete="new-password" required>
+        <p class="field-error" id="err-newPasswordConfirm" aria-live="polite"></p>
+      </label>
+      <p class="form-error" id="passwordError" aria-live="assertive"></p>
+      <p class="form-message" id="passwordMessage" aria-live="polite"></p>
+      <button class="button-secondary" id="passwordSubmit" type="submit">{% t "member.changePasswordSubmit" %}</button>
+    </form>
+  </section>
+
   <button class="link-button member-logout" id="logOut" type="button" hidden>{% t "member.logout" %}</button>
 </main>

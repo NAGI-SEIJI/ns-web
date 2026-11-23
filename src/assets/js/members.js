@@ -134,12 +134,44 @@ export async function saveProfile(uid, profile, exists) {
   }
 }
 
+// ---------- Changing email or password ----------
+// Both check the current password again first (Firebase requires a recent
+// sign-in for these changes, and it protects a computer left logged in).
+
+async function recheckPassword(currentPassword) {
+  const { auth, authApi } = await firebase();
+  const user = auth.currentUser;
+  const credential = authApi.EmailAuthProvider.credential(user.email, currentPassword);
+  try {
+    await authApi.reauthenticateWithCredential(user, credential);
+  } catch (err) {
+    // Report a wrong current password as such, not as a failed login.
+    if (["auth/invalid-credential", "auth/wrong-password"].includes(err?.code)) err.code = "app/wrong-current-password";
+    throw err;
+  }
+  return { user, authApi };
+}
+
+// Sends a confirmation to the new address; the email only changes once
+// that link is opened. Firebase then signs the member out everywhere, and
+// they log in again with the new address.
+export async function changeEmail(currentPassword, newEmail) {
+  const { user, authApi } = await recheckPassword(currentPassword);
+  await authApi.verifyBeforeUpdateEmail(user, newEmail, returnUrl());
+}
+
+export async function changePassword(currentPassword, newPassword) {
+  const { user, authApi } = await recheckPassword(currentPassword);
+  await authApi.updatePassword(user, newPassword);
+}
+
 // ---------- Errors ----------
 
 // Firebase error -> key of a message in i18n.js.
 export function errorKey(err) {
   switch (err?.code) {
     case "app/not-configured": return "member.error.notConfigured";
+    case "app/wrong-current-password": return "member.error.wrongCurrentPassword";
     case "auth/email-already-in-use": return "member.error.emailInUse";
     case "auth/invalid-email": return "member.error.invalidEmail";
     case "auth/weak-password": return "member.error.weakPassword";

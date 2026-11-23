@@ -2,7 +2,7 @@
 
 Online shop for celadon porcelain. Static site built with Eleventy, published to GitHub Pages by GitHub Actions, with member accounts on Firebase. Japanese and English.
 
-Full handover documentation: [HANDOFF.md](HANDOFF.md) (Japanese first, English after; same section numbers in both).
+Full handover documentation: [HANDOFF.md](HANDOFF.md) (Japanese first, then Chinese, then English; same section numbers in all three).
 
 ## Stack
 

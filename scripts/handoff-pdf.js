@@ -84,7 +84,7 @@ const CSS = `
   --paper-tint: #f2f0e7;
   --sans: "Jost", "Zen Kaku Gothic New", sans-serif;
   --serif: "Cormorant Garamond", "Shippori Mincho", serif;
-  --mono: "BIZ UDGothic", Consolas, monospace;
+  --mono: "JetBrains Mono", "BIZ UDGothic", Consolas, monospace;
 }
 :lang(ja) {
   --sans: "Zen Kaku Gothic New", "Jost", sans-serif;
@@ -176,7 +176,15 @@ strong { font-weight: 500; color: #1f231e; }
 strong:lang(ja) { font-weight: 700; }
 em { font-style: normal; color: var(--soft); }
 
-a { color: #4f6b4a; text-decoration: none; }
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #b9c2b4;
+  text-decoration-thickness: 0.6pt;
+  text-underline-offset: 2pt;
+  overflow-wrap: anywhere;
+}
+#h-目次 + ol a, #h-contents + ol a { text-decoration: none; }
 
 hr { display: none; }
 
@@ -204,13 +212,15 @@ li ul > li::before { background: none; border: 0.8pt solid var(--muted); width: 
 p > strong:only-child { display: inline-block; margin-top: 6pt; font-family: var(--serif); font-weight: 600; font-size: 10.5pt; }
 
 /* ---------- Code ---------- */
+/* Inline code: a light pill with a hairline border and warm ink. */
 code {
   font-family: var(--mono);
-  font-size: 0.88em;
-  color: #2f3a2c;
-  background: var(--paper-tint);
-  padding: 0.5pt 3pt;
-  border-radius: 2pt;
+  font-size: 0.82em;
+  color: #a8452f;
+  background: #f6f4ee;
+  border: 0.5pt solid #e2ded2;
+  padding: 0.3pt 3.2pt;
+  border-radius: 3pt;
   /* Move to the next line whole; break inside only if it can't fit a line. */
   word-break: normal;
   overflow-wrap: anywhere;
@@ -224,7 +234,7 @@ pre {
   break-inside: avoid;
   white-space: pre-wrap;
 }
-pre code { background: none; padding: 0; font-size: 8.3pt; line-height: 1.6; word-break: normal; }
+pre code { background: none; border: 0; padding: 0; color: var(--ink); font-size: 8pt; line-height: 1.6; word-break: normal; }
 
 /* ---------- Tables ---------- */
 table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 8.8pt; line-height: 1.5; }
@@ -265,6 +275,7 @@ async function main() {
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.3.0/600.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5.3.0/400.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5.3.0/500.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.3.0/400.css" rel="stylesheet">
 <style>${CSS}</style>
 </head>
 <body>

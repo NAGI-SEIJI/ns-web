@@ -6,3 +6,4 @@ ref/
 firestore-debug.log
 *-debug.log
 .firebase/
+HANDOFF.pdf

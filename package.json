@@ -6,7 +6,8 @@
     "dev": "eleventy --serve",
     "build": "eleventy",
     "test:rules": "npx --yes firebase-tools@15.35.0 emulators:exec --only firestore --project demo-nagi-seiji \"node --test tests/\"",
-    "emulators": "npx --yes firebase-tools@15.35.0 emulators:start --only auth,firestore --project demo-nagi-seiji"
+    "emulators": "npx --yes firebase-tools@15.35.0 emulators:start --only auth,firestore --project demo-nagi-seiji",
+    "handoff:pdf": "node scripts/handoff-pdf.js"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",

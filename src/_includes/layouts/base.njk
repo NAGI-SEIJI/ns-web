@@ -16,8 +16,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/base.css">
-  <link rel="stylesheet" href="/assets/css/components.css">
+  {#- Fingerprinted addresses for scripts loaded by other scripts
+      (see scripts/asset-versions.js). Must come before any module script. -#}
+  <script type="importmap">{% importMap %}</script>
+  <link rel="stylesheet" href="{{ '/assets/css/base.css' | asset }}">
+  <link rel="stylesheet" href="{{ '/assets/css/components.css' | asset }}">
   <script>
     // Applied before the page draws: saved language and announcement state.
     try {
@@ -29,7 +32,7 @@
     } catch (e) {}
   </script>
   {%- for sheet in styles %}
-  <link rel="stylesheet" href="/assets/css/{{ sheet }}">
+  <link rel="stylesheet" href="{{ ('/assets/css/' + sheet) | asset }}">
   {%- endfor %}
 </head>
 <body>
@@ -40,12 +43,12 @@
 
   {% include "partials/footer.njk" %}
 
-  <script type="module" src="/assets/js/announcement.js"></script>
-  <script type="module" src="/assets/js/lang.js"></script>
-  <script type="module" src="/assets/js/menu.js"></script>
-  <script type="module" src="/assets/js/cart.js"></script>
+  <script type="module" src="{{ '/assets/js/announcement.js' | asset }}"></script>
+  <script type="module" src="{{ '/assets/js/lang.js' | asset }}"></script>
+  <script type="module" src="{{ '/assets/js/menu.js' | asset }}"></script>
+  <script type="module" src="{{ '/assets/js/cart.js' | asset }}"></script>
   {%- for module in scripts %}
-  <script type="module" src="/assets/js/{{ module }}"></script>
+  <script type="module" src="{{ ('/assets/js/' + module) | asset }}"></script>
   {%- endfor %}
 </body>
 </html>

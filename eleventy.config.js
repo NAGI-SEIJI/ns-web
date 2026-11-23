@@ -7,12 +7,27 @@ import { readPage } from "./scripts/pages.js";
 import { IMAGE_HOST } from "./src/assets/js/image-host.js";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { readAssetVersions, versioned, importMap } from "./scripts/asset-versions.js";
 
 const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// The folder the site is served from (see pathPrefix at the bottom).
+const PATH_PREFIX = process.env.PATH_PREFIX || "/";
 
 export default function (eleventyConfig) {
   // Adds the path prefix (see pathPrefix below) to every link in the HTML.
   eleventyConfig.addPlugin(HtmlBasePlugin);
+
+  // Version tags for stylesheets and scripts (see scripts/asset-versions.js),
+  // worked out afresh on every build.
+  let assetVersions = {};
+  eleventyConfig.on("eleventy.before", () => {
+    assetVersions = readAssetVersions("src/assets", "src");
+  });
+  // {{ "/assets/css/base.css" | asset }} -> "/assets/css/base.css?v=..."
+  eleventyConfig.addFilter("asset", (sitePath) => versioned(assetVersions, sitePath));
+  // {% importMap %}: the JSON for <script type="importmap"> in the page head.
+  eleventyConfig.addShortcode("importMap", () => importMap(assetVersions, PATH_PREFIX));
 
   // Process photos and the product sheet before every build.
   // Already-processed photos are skipped, so this is quick after the first run.
@@ -78,7 +93,7 @@ export default function (eleventyConfig) {
     // The folder the site is served from. "/" normally; on GitHub Pages
     // before the domain is connected, the deploy sets PATH_PREFIX to the
     // repo folder (e.g. "/ns-web/") and Eleventy adds it to every link.
-    pathPrefix: process.env.PATH_PREFIX || "/",
+    pathPrefix: PATH_PREFIX,
     dir: {
       input: "src",
       includes: "_includes",

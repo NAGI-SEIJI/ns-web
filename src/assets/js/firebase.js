@@ -26,7 +26,16 @@ export function getFirebase() {
       import(`${SDK}/firebase-firestore.js`),
     ]);
     const app = initializeApp(firebaseConfig);
-    return { auth: authApi.getAuth(app), db: storeApi.getFirestore(app), authApi, storeApi };
+    const auth = authApi.getAuth(app);
+    const db = storeApi.getFirestore(app);
+    // Local testing only: a project id starting with "demo-" (Firebase's
+    // convention for test projects) talks to the emulators on this machine
+    // (npm run emulators) instead of Google's servers.
+    if (firebaseConfig.projectId?.startsWith("demo-")) {
+      authApi.connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+      storeApi.connectFirestoreEmulator(db, "127.0.0.1", 8085);
+    }
+    return { auth, db, authApi, storeApi };
   })();
   return services;
 }

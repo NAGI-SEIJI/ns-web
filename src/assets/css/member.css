@@ -145,8 +145,65 @@
 }
 
 .member-alt {
-  display: inline-block;
+  display: block;
   margin-top: 24px;
+}
+
+/* A button that looks like a small underlined link. */
+.link-button {
+  display: block;
+  margin-top: 16px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.88rem;
+  color: #4a4f47;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: #86987f;
+}
+
+.link-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.form-message {
+  margin: 8px 0 16px;
+  font-size: 0.92rem;
+  color: #4f6b4a;
+}
+
+.form-message:empty {
+  display: none;
+}
+
+/* ---------- Account page ---------- */
+.member-panel p {
+  font-size: 1rem;
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+.member-actions {
+  margin-top: 24px;
+}
+
+.member-signed-in {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid #e0ddcf;
+}
+
+.member-logout {
+  margin-top: 40px;
 }
 
 /* Japanese / international address layout (set by register.js). */

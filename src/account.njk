@@ -1,0 +1,47 @@
+---
+layout: layouts/base.njk
+titleKey: page.account
+permalink: /account.html
+styles: [member.css]
+scripts: [pages/account.js]
+---
+{#- The member's own page (header account icon). See assets/js/pages/account.js.
+    Logged out: goes to the login page. Email not confirmed yet: asks them
+    to confirm it. Confirmed: their details, editable, and log out. -#}
+<main class="member">
+  <h1 class="member-title">{% t "member.accountTitle" %}</h1>
+
+  <p class="member-notice" id="notConfigured" hidden>{% t "member.error.notConfigured" %}</p>
+
+  <p class="member-lead" id="accountLoading">{% t "member.loading" %}</p>
+
+  <!-- Email not confirmed yet -->
+  <section class="member-panel" id="accountUnconfirmed" hidden>
+    <h2 class="member-done-title">{% t "member.unconfirmedTitle" %}</h2>
+    <p>{% t "member.unconfirmedBefore" %}<strong class="member-email"></strong>{% t "member.unconfirmedAfter" %}</p>
+    <p class="form-error" id="unconfirmedError" aria-live="assertive"></p>
+    <p class="form-message" id="unconfirmedMessage" aria-live="polite"></p>
+    <div class="member-actions">
+      <button class="add-to-cart" id="checkConfirmed" type="button">{% t "member.checkConfirmed" %}</button>
+      <button class="link-button" id="resendConfirmation" type="button">{% t "member.resend" %}</button>
+    </div>
+  </section>
+
+  <!-- Confirmed: the member's details -->
+  <form class="member-form" id="accountForm" novalidate hidden>
+    <p class="member-signed-in">
+      <span class="field-label">{% t "member.signedInAs" %}</span>
+      <span class="member-email"></span>
+    </p>
+    <p class="member-notice" id="missingProfile" hidden>{% t "member.missingProfile" %}</p>
+
+    {% include "partials/profile-fields.njk" %}
+
+    <p class="form-error" id="formError" aria-live="assertive"></p>
+    <p class="form-message" id="formMessage" aria-live="polite"></p>
+
+    <button class="add-to-cart" id="accountSave" type="submit">{% t "member.save" %}</button>
+  </form>
+
+  <button class="link-button member-logout" id="logOut" type="button" hidden>{% t "member.logout" %}</button>
+</main>

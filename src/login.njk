@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+titleKey: page.login
+permalink: /login.html
+styles: [member.css]
+scripts: [pages/login.js]
+---
+{#- Member login. See assets/js/pages/login.js and members.js.
+    After logging in, the member goes to the account page (or back to the
+    page that sent them here, given as ?next=). -#}
+<main class="member">
+  <h1 class="member-title">{% t "member.loginTitle" %}</h1>
+
+  <p class="member-notice" id="notConfigured" hidden>{% t "member.error.notConfigured" %}</p>
+
+  <form class="member-form" id="loginForm" novalidate>
+    <label class="field">
+      <span class="field-label">{% t "member.email" %}</span>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <p class="field-error" id="err-email" aria-live="polite"></p>
+    </label>
+    <label class="field">
+      <span class="field-label">{% t "member.password" %}</span>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <p class="field-error" id="err-password" aria-live="polite"></p>
+    </label>
+
+    <p class="form-error" id="formError" aria-live="assertive"></p>
+    <p class="form-message" id="formMessage" aria-live="polite"></p>
+
+    <button class="add-to-cart" id="loginSubmit" type="submit">{% t "member.loginSubmit" %}</button>
+
+    <button class="link-button" id="forgotPassword" type="button">{% t "member.forgot" %}</button>
+
+    <a class="contact-link member-alt" href="/register.html">{% t "member.toRegister" %}</a>
+  </form>
+</main>

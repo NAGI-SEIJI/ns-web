@@ -15,6 +15,8 @@ export const STRINGS = {
   "page.contact": { ja: "お問い合わせ", en: "Contact" },
   "page.journal": { ja: "ジャーナル", en: "Journal" },
   "page.register": { ja: "会員登録", en: "Create an account" },
+  "page.login": { ja: "ログイン", en: "Log in" },
+  "page.account": { ja: "マイページ", en: "My account" },
 
   // Header and footer
   "announcement": { ja: "お知らせ文（仮）", en: "Announcement text placeholder" },
@@ -140,6 +142,35 @@ export const STRINGS = {
     ja: " 宛に確認メールを送信しました。メール内のリンクを開いて、登録を完了してください。",
     en: ". Open the link in it to finish creating your account.",
   },
+  // Login
+  "member.loginTitle": { ja: "ログイン", en: "Log in" },
+  "member.loginSubmit": { ja: "ログイン", en: "Log in" },
+  "member.forgot": { ja: "パスワードをお忘れの方", en: "Forgot your password?" },
+  "member.resetSent": {
+    ja: "ご登録のあるメールアドレスの場合、パスワード再設定用のメールを送信しました。",
+    en: "If there's an account for that address, we've sent a password reset email.",
+  },
+  "member.toRegister": { ja: "> 新規会員登録はこちら", en: "> New here? Create an account" },
+
+  // Account page
+  "member.accountTitle": { ja: "マイページ", en: "My account" },
+  "member.loading": { ja: "読み込み中…", en: "Loading…" },
+  "member.unconfirmedTitle": { ja: "メールアドレスの確認が必要です", en: "Please confirm your email" },
+  "member.unconfirmedBefore": { ja: "", en: "We sent a confirmation email to " },
+  "member.unconfirmedAfter": {
+    ja: " 宛にお送りした確認メールのリンクを開いてから、下のボタンを押してください。",
+    en: ". Open the link in it, then press the button below.",
+  },
+  "member.checkConfirmed": { ja: "確認しました", en: "I've confirmed it" },
+  "member.stillUnconfirmed": { ja: "まだ確認が完了していません。メール内のリンクを開いてください。", en: "Not confirmed yet. Please open the link in the email." },
+  "member.resend": { ja: "確認メールを再送する", en: "Send the email again" },
+  "member.resent": { ja: "確認メールを再送しました。", en: "We've sent the email again." },
+  "member.signedInAs": { ja: "ログイン中のメールアドレス", en: "Signed in as" },
+  "member.missingProfile": { ja: "ご登録情報が見つかりませんでした。以下にご入力ください。", en: "We couldn't find your details. Please fill them in below." },
+  "member.save": { ja: "保存する", en: "Save changes" },
+  "member.saved": { ja: "保存しました。", en: "Saved." },
+  "member.logout": { ja: "ログアウト", en: "Log out" },
+
   "member.error.required": { ja: "入力してください。", en: "Required." },
   "member.error.emailFormat": { ja: "メールアドレスの形式をご確認ください。", en: "Check the email address." },
   "member.error.passwordShort": { ja: "8文字以上で入力してください。", en: "Use at least 8 characters." },
@@ -154,6 +185,9 @@ export const STRINGS = {
   "member.error.weakPassword": { ja: "より複雑なパスワードを設定してください。", en: "Please choose a stronger password." },
   "member.error.tooMany": { ja: "しばらく時間をおいてから、再度お試しください。", en: "Too many attempts. Please wait and try again." },
   "member.error.network": { ja: "通信エラーが発生しました。接続をご確認ください。", en: "Network error. Please check your connection." },
+  "member.error.badLogin": { ja: "メールアドレスまたはパスワードが正しくありません。", en: "Incorrect email or password." },
+  "member.error.disabled": { ja: "このアカウントは現在ご利用いただけません。", en: "This account is not available." },
+  "member.error.emailForReset": { ja: "メールアドレスを入力してから押してください。", en: "Enter your email address first." },
   "member.error.general": { ja: "登録できませんでした。時間をおいて再度お試しください。", en: "Something went wrong. Please try again later." },
 
   // Works page

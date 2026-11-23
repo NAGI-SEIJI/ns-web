@@ -1,5 +1,5 @@
-// Member accounts: registration now; login and the account page build on
-// the same functions. See firebase.js for how the pieces fit together.
+// Member accounts: registration, login, the account page.
+// See firebase.js for how the pieces fit together.
 
 import { getFirebase } from "./firebase.js";
 import { normalizeJapanPostal } from "./address.js";
@@ -35,24 +35,95 @@ export function toProfile(values) {
   };
 }
 
+// Where links in Firebase's emails (confirmation, password reset) return to.
+const returnUrl = () => ({ url: new URL(`${BASE}login.html`, location.origin).href });
+
+async function firebase() {
+  const services = await getFirebase();
+  // Firebase's emails go out in the site's current language.
+  services.auth.languageCode = currentLang();
+  return services;
+}
+
+// ---------- Registration ----------
+
 // Creates the account, saves the member's details, and sends the
 // confirmation email. Throws Firebase errors (see errorKey).
 export async function register(email, password, profile) {
-  const { auth, db, authApi, storeApi } = await getFirebase();
-  auth.languageCode = currentLang();
-
+  const { auth, db, authApi, storeApi } = await firebase();
   const { user } = await authApi.createUserWithEmailAndPassword(auth, email, password);
-
   await storeApi.setDoc(storeApi.doc(db, "members", user.uid), {
     ...profile,
     createdAt: storeApi.serverTimestamp(),
     updatedAt: storeApi.serverTimestamp(),
   });
-
-  // The link in the email comes back to the login page.
-  await authApi.sendEmailVerification(user, { url: new URL(`${BASE}login.html`, location.origin).href });
+  await authApi.sendEmailVerification(user, returnUrl());
   return user;
 }
+
+export async function resendConfirmation() {
+  const { auth, authApi } = await firebase();
+  if (auth.currentUser) await authApi.sendEmailVerification(auth.currentUser, returnUrl());
+}
+
+// ---------- Login ----------
+
+export async function logIn(email, password) {
+  const { auth, authApi } = await firebase();
+  return (await authApi.signInWithEmailAndPassword(auth, email, password)).user;
+}
+
+export async function logOut() {
+  const { auth, authApi } = await firebase();
+  await authApi.signOut(auth);
+}
+
+// Sends Firebase's password-reset email. For privacy, Firebase does not
+// say whether the address has an account, so neither do we.
+export async function sendPasswordReset(email) {
+  const { auth, authApi } = await firebase();
+  await authApi.sendPasswordResetEmail(auth, email, returnUrl());
+}
+
+// Calls fn(user or null) now and whenever the member logs in or out.
+export async function onMemberChange(fn) {
+  const { auth, authApi } = await firebase();
+  return authApi.onAuthStateChanged(auth, fn);
+}
+
+// Re-checks the account with Firebase, e.g. after the member has clicked
+// the confirmation link in another tab. Returns the refreshed user.
+export async function refreshMember() {
+  const { auth } = await firebase();
+  if (!auth.currentUser) return null;
+  await auth.currentUser.reload();
+  // A fresh token carries the confirmed status to the database rules.
+  await auth.currentUser.getIdToken(true);
+  return auth.currentUser;
+}
+
+// ---------- The member's details ----------
+
+// The saved details, or null if there are none (e.g. registration was
+// interrupted before they were saved).
+export async function loadProfile(uid) {
+  const { db, storeApi } = await firebase();
+  const snap = await storeApi.getDoc(storeApi.doc(db, "members", uid));
+  return snap.exists() ? snap.data() : null;
+}
+
+// Saves the details: updates them, or creates them if there were none.
+export async function saveProfile(uid, profile, exists) {
+  const { db, storeApi } = await firebase();
+  const ref = storeApi.doc(db, "members", uid);
+  if (exists) {
+    await storeApi.updateDoc(ref, { ...profile, updatedAt: storeApi.serverTimestamp() });
+  } else {
+    await storeApi.setDoc(ref, { ...profile, createdAt: storeApi.serverTimestamp(), updatedAt: storeApi.serverTimestamp() });
+  }
+}
+
+// ---------- Errors ----------
 
 // Firebase error -> key of a message in i18n.js.
 export function errorKey(err) {
@@ -61,6 +132,10 @@ export function errorKey(err) {
     case "auth/email-already-in-use": return "member.error.emailInUse";
     case "auth/invalid-email": return "member.error.invalidEmail";
     case "auth/weak-password": return "member.error.weakPassword";
+    case "auth/invalid-credential":
+    case "auth/wrong-password":
+    case "auth/user-not-found": return "member.error.badLogin";
+    case "auth/user-disabled": return "member.error.disabled";
     case "auth/too-many-requests": return "member.error.tooMany";
     case "auth/network-request-failed": return "member.error.network";
     default: return "member.error.general";

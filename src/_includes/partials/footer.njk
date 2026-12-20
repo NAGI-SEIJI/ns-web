@@ -1,30 +1,222 @@
 <!-- Footer -->
-<footer class="site-footer">
-  <a class="logo logo-small" href="/" aria-label="凪青磁 NAGI SEIJI">
-    <span class="logo-ja">凪青磁</span>
-    <span class="logo-en">NAGI SEIJI</span>
-  </a>
-  {#- Contact details from content/settings.csv; blank ones are left out.
-      Web addresses become links. -#}
-  <!-- @@PLACEHOLDER@@ footer contact details come from content/settings.csv -->
-  <ul class="footer-contact">
-    {%- if settings.email %}
-    <li>{% if "@" in settings.email %}<a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>{% else %}{{ settings.email | escape }}{% endif %}</li>
-    {%- endif %}
-    {%- for item in [["instagram", "Instagram"], ["youtube", "YouTube"]] %}
-    {%- set value = settings[item[0]] %}
-    {%- if value %}
-    <li>{% if value.startsWith("http") %}<a href="{{ value | escape }}" target="_blank" rel="noopener">{{ item[1] }}</a>{% else %}{{ item[1] }}{% endif %}</li>
-    {%- endif %}
-    {%- endfor %}
-  </ul>
- <nav class="footer-links">
-  <a href="/contact.html"><span class="i18n" lang="ja">お問い合わせ</span><span class="i18n" lang="en">Contact</span></a>
-  <a href="/shipping.html">{% t "footer.shipping" %}</a>
-  <a href="/legal.html">{% t "footer.legal" %}</a>
-  <a href="/privacy.html">{% t "footer.privacy" %}</a>
-  <a href="/terms.html"><span class="i18n" lang="ja">利用規約</span><span class="i18n" lang="en">Terms of Service</span></a>
-</nav>
-  <!-- @@PLACEHOLDER@@ footer text -->
-  <p>{% t "footer.text" %}</p>
+<footer class="site-footer nagi-footer">
+
+  <div class="nagi-footer-inner">
+
+    <!-- Brand -->
+    <div class="nagi-footer-brand">
+
+      <a class="logo logo-small" href="/" aria-label="凪青磁 NAGI SEIJI">
+        <span class="logo-ja">凪青磁</span>
+        <span class="logo-en">NAGI SEIJI</span>
+      </a>
+
+      <div class="nagi-footer-company">
+        <span class="i18n" lang="ja">青凪株式会社</span>
+        <span class="i18n" lang="en">AONAGI Inc.</span>
+      </div>
+
+    </div>
+
+    <!-- Information -->
+    <div class="nagi-footer-section">
+
+      <h2 class="nagi-footer-heading">Information</h2>
+
+      <nav class="nagi-footer-links">
+
+        <a href="/shipping.html">{% t "footer.shipping" %}</a>
+
+        <a href="/legal.html">{% t "footer.legal" %}</a>
+
+        <a href="/privacy.html">{% t "footer.privacy" %}</a>
+
+        <a href="/terms.html">
+          <span class="i18n" lang="ja">利用規約</span>
+          <span class="i18n" lang="en">Terms of Service</span>
+        </a>
+
+      </nav>
+
+    </div>
+
+    <!-- Contact -->
+    <div class="nagi-footer-section">
+
+      <h2 class="nagi-footer-heading">Contact</h2>
+
+      <div class="nagi-footer-links">
+
+        {% if settings.email %}
+        <a href="mailto:{{ settings.email | escape }}">
+          {{ settings.email | escape }}
+        </a>
+        {% endif %}
+
+        <div class="nagi-footer-hours">
+          <span class="i18n" lang="ja">
+            平日 9:00–17:00<br>
+            土・日・祝日を除く
+          </span>
+          <span class="i18n" lang="en">
+            Mon–Fri 9:00–17:00 JST<br>
+            Closed on public holidays
+          </span>
+        </div>
+
+        <a href="/contact.html">
+          <span class="i18n" lang="ja">お問い合わせ</span>
+          <span class="i18n" lang="en">Contact Us</span>
+        </a>
+
+      </div>
+
+      <div class="nagi-footer-social">
+
+        {% if settings.instagram %}
+        <a href="{{ settings.instagram | escape }}"
+           target="_blank" rel="noopener">
+          Instagram
+        </a>
+        {% endif %}
+
+        {% if settings.youtube %}
+        <a href="{{ settings.youtube | escape }}"
+           target="_blank" rel="noopener">
+          YouTube
+        </a>
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="nagi-footer-bottom">
+    <p>© 2026 AONAGI Inc. All Rights Reserved.</p>
+  </div>
+
 </footer>
+
+<style>
+  .site-footer.nagi-footer {
+    display: block;
+    background-color: #e2e1da;
+    color: #343a32;
+    text-align: left;
+    padding: 76px 6% 28px;
+    border-top: 1px solid rgba(52, 58, 50, 0.12);
+  }
+
+  .nagi-footer-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .nagi-footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+  }
+
+  .nagi-footer .logo {
+    margin: 0;
+  }
+
+  .nagi-footer-company {
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    opacity: 0.85;
+  }
+
+  .nagi-footer-heading {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    margin: 0 0 25px;
+  }
+
+  .nagi-footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .nagi-footer-links a,
+  .nagi-footer-social a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .nagi-footer-links a:hover,
+  .nagi-footer-social a:hover {
+    opacity: 0.6;
+    text-decoration: underline;
+  }
+
+  .nagi-footer-hours {
+    font-size: 13px;
+    line-height: 1.9;
+    opacity: 0.8;
+  }
+
+  .nagi-footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 30px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+
+  .nagi-footer-bottom {
+    max-width: 1200px;
+    margin: 55px auto 0;
+    padding-top: 25px;
+    border-top: 1px solid rgba(52, 58, 50, 0.15);
+  }
+
+  .nagi-footer-bottom p {
+    margin: 0;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    opacity: 0.65;
+  }
+
+  @media (max-width: 768px) {
+    .site-footer.nagi-footer {
+      padding: 50px 8% 25px;
+    }
+
+    .nagi-footer-inner {
+      grid-template-columns: 1fr;
+      gap: 42px;
+    }
+
+    .nagi-footer-brand {
+      gap: 22px;
+    }
+
+    .nagi-footer-heading {
+      margin-bottom: 18px;
+    }
+
+    .nagi-footer-links {
+      gap: 12px;
+    }
+
+    .nagi-footer-bottom {
+      margin-top: 40px;
+    }
+  }
+</style>

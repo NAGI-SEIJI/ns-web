@@ -1,4 +1,4 @@
-// Firebase project settings (project: nagiseiji-temp).
+// Firebase project settings (project: nagiseji-f2369).
 //
 // These values are not secret: they only say which project to use.
 // Access is controlled by firestore.rules, published in the Firebase
@@ -13,11 +13,11 @@
 // load; it is kept only so the object matches what Firebase shows.
 
 export const firebaseConfig = {
-  apiKey: "AIzaSyA0F23B8oFvRfPxO5HA6hC020GOKrSClNQ",
-  authDomain: "nagiseiji-temp.firebaseapp.com",
-  projectId: "nagiseiji-temp",
-  storageBucket: "nagiseiji-temp.firebasestorage.app",
-  messagingSenderId: "718036287077",
-  appId: "1:718036287077:web:2d44d1ae0ee0f491add08c",
-  measurementId: "G-XX8EB0SJYZ",
+  apiKey: "AIzaSyAKiVpgTvSPnScGpO75jQ1zUxnSspLd0Ew",
+  authDomain: "nagiseji-f2369.firebaseapp.com",
+  projectId: "nagiseji-f2369",
+  storageBucket: "nagiseji-f2369.firebasestorage.app",
+  messagingSenderId: "567228654525",
+  appId: "1:567228654525:web:81e552755351464c1c28d4",
+  measurementId: "G-1RQ7MFM8PX",
 };

@@ -18,11 +18,13 @@
     {%- endif %}
     {%- endfor %}
   </ul>
-  <nav class="footer-links">
-    <a href="/shipping.html">{% t "footer.shipping" %}</a>
-    <a href="/legal.html">{% t "footer.legal" %}</a>
-    <a href="/privacy.html">{% t "footer.privacy" %}</a>
-  </nav>
+ <nav class="footer-links">
+  <a href="/contact.html"><span class="i18n" lang="ja">お問い合わせ</span><span class="i18n" lang="en">Contact</span></a>
+  <a href="/shipping.html">{% t "footer.shipping" %}</a>
+  <a href="/legal.html">{% t "footer.legal" %}</a>
+  <a href="/privacy.html">{% t "footer.privacy" %}</a>
+  <a href="/terms.html"><span class="i18n" lang="ja">利用規約</span><span class="i18n" lang="en">Terms of Service</span></a>
+</nav>
   <!-- @@PLACEHOLDER@@ footer text -->
   <p>{% t "footer.text" %}</p>
 </footer>
